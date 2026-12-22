@@ -216,6 +216,21 @@
       }
       .project p { color: var(--muted); font-weight: 500; }
       .project p strong { color: var(--text); }
+      .project-mini { margin-top: 12px; padding: 18px 22px; }
+      .project-mini h3 { font-size: 1rem; }
+      .project-mini p { font-size: 0.95rem; }
+      .status {
+        display: inline-block;
+        font-size: 12.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 999px;
+        padding: 3px 10px;
+        margin-bottom: 8px;
+      }
       .after-note { margin-top: 14px; font-weight: 600; }
 
       /* ---------- Follow list ---------- */
@@ -311,6 +326,16 @@
         <div class="project">
           <h3>Job Application Tracker Pack</h3>
           <p><strong>First project.</strong> A tracker system that turns a messy job search (inbox, spreadsheets, sticky notes) into one clear view. In validation now — first drop soon ✨</p>
+        </div>
+        <div class="project project-mini">
+          <span class="status">Exploring · In the works</span>
+          <h3>Target Companies Tracker</h3>
+          <p>A watchlist of the top companies in your industry, with their latest job postings matched to your profile, so you never miss the right opening.</p>
+        </div>
+        <div class="project project-mini">
+          <span class="status">Exploring · In the works</span>
+          <h3>Goals &amp; Life Projects Tracker</h3>
+          <p>For big life projects — a move, a certification, a career change: steps, deadlines and milestones in one clear view.</p>
         </div>
         <p class="after-note">More trackers &amp; tools after that, shaped by what people actually ask for.</p>
       </section>
