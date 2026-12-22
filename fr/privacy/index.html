@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Confidentialité — sergeoli.com</title>
+    <meta name="description" content="Confidentialité et avertissement pour sergeoli.com : ce que ce site compte, ce qu’il ne collecte pas, et les précisions sur ce journal de construction en public." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #FFF7E8;
+        --bg-soft: #FFFBF2;
+        --surface: #FFFFFF;
+        --text: #211D5E;
+        --text-strong: #171344;
+        --muted: #5B578A;
+        --accent: #E85D04;
+        --accent-hover: #C94F02;
+        --accent-soft: #FFE8D1;
+        --border: #EFE3C8;
+        --border-strong: #DDD3F5;
+        --shadow: 0 10px 30px rgba(33, 29, 94, 0.08);
+        --toggle-bg: #FFFFFF;
+        color-scheme: light;
+      }
+      html[data-theme="dark"] {
+        --bg: #161236;
+        --bg-soft: #1B1745;
+        --surface: #211C52;
+        --text: #FFF6E3;
+        --text-strong: #FFFFFF;
+        --muted: #C9C4EC;
+        --accent: #FF8A3D;
+        --accent-hover: #FFA25E;
+        --accent-soft: #3A2A1A;
+        --border: #322B6B;
+        --border-strong: #443B8A;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        --toggle-bg: #211C52;
+        color-scheme: dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) {
+          --bg: #161236;
+          --bg-soft: #1B1745;
+          --surface: #211C52;
+          --text: #FFF6E3;
+          --text-strong: #FFFFFF;
+          --muted: #C9C4EC;
+          --accent: #FF8A3D;
+          --accent-hover: #FFA25E;
+          --accent-soft: #3A2A1A;
+          --border: #322B6B;
+          --border-strong: #443B8A;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+          --toggle-bg: #211C52;
+          color-scheme: dark;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      a { color: inherit; }
+      img { display: block; max-width: 100%; }
+
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 20px 20px 56px;
+      }
+
+      /* ---------- Top bar / theme toggle ---------- */
+      .topbar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        min-height: 44px;
+      }
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--toggle-bg);
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+      }
+      .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .theme-toggle svg { width: 18px; height: 18px; flex: none; }
+      .theme-toggle .icon-sun { display: none; }
+      html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+      html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) .theme-toggle .icon-sun { display: block; }
+        html:not([data-theme]) .theme-toggle .icon-moon { display: none; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero { text-align: center; padding: 18px 0 8px; }
+      .avatar {
+        width: 132px;
+        height: 132px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 20px;
+        border: 4px solid var(--surface);
+        box-shadow: 0 0 0 2px var(--border-strong), var(--shadow);
+        background: var(--surface);
+      }
+      .hero h1 {
+        font-family: "Sora", "Manrope", system-ui, sans-serif;
+        font-size: clamp(1.65rem, 6vw, 2.3rem);
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        color: var(--text-strong);
+        margin: 0 0 14px;
+        text-wrap: balance;
+      }
+      .hero .line {
+        font-size: 1.08rem;
+        font-weight: 600;
+        margin: 0 auto 8px;
+        max-width: 34em;
+      }
+      .hero .subline {
+        color: var(--muted);
+        font-weight: 600;
+        margin: 0 auto 26px;
+        max-width: 34em;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 48px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 15.5px;
+        text-decoration: none;
+        border: 1.5px solid transparent;
+        transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      }
+      .btn svg { width: 19px; height: 19px; flex: none; }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: var(--accent-hover); }
+      html[data-theme="dark"] .btn-primary { color: #1B1030; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) .btn-primary { color: #1B1030; }
+      }
+      .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+      .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+      .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 44px; }
+      h2 {
+        font-family: "Sora", "Manrope", system-ui, sans-serif;
+        font-size: 1.3rem;
+        line-height: 1.3;
+        color: var(--text-strong);
+        margin: 0 0 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      h2::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--accent-soft);
+      }
+      section p { margin: 0 0 12px; }
+      section p:last-child { margin-bottom: 0; }
+
+      .project {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+      .project h3 {
+        font-family: "Sora", "Manrope", system-ui, sans-serif;
+        font-size: 1.08rem;
+        margin: 0 0 8px;
+        color: var(--text-strong);
+      }
+      .project p { color: var(--muted); font-weight: 500; }
+      .project p strong { color: var(--text); }
+      .project-mini { margin-top: 12px; padding: 18px 22px; }
+      .project-mini h3 { font-size: 1rem; }
+      .project-mini p { font-size: 0.95rem; }
+      .status {
+        display: inline-block;
+        font-size: 12.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 999px;
+        padding: 3px 10px;
+        margin-bottom: 8px;
+      }
+      .after-note { margin-top: 14px; font-weight: 600; }
+
+      /* ---------- Follow list ---------- */
+      .follow-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .follow-list li { margin: 0; }
+      .follow-link, .follow-soon {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 52px;
+        padding: 12px 18px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .follow-link:hover { border-color: var(--accent); }
+      .follow-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .follow-link .handle { color: var(--muted); font-weight: 600; margin-left: auto; font-size: 15px; }
+      .follow-link .arrow { color: var(--accent); font-weight: 800; }
+      .follow-soon { color: var(--muted); border-style: dashed; background: transparent; }
+      .follow-soon .soon { margin-left: auto; font-size: 13.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+      .follow-list svg { width: 20px; height: 20px; flex: none; }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: 52px;
+        padding-top: 22px;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 500;
+      }
+      footer a {
+        color: var(--text);
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        display: inline-block;
+        min-height: 36px;
+        line-height: 36px;
+      }
+      footer a:hover { color: var(--accent); }
+      footer .copy { margin-top: 6px; }
+
+      @media (max-width: 420px) {
+        .hero-actions { flex-direction: column; }
+        .hero-actions .btn { width: 100%; }
+        .project { padding: 18px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .btn { transition: none; }
+      }
+    
+      .footer-name { font-size: 21px; font-weight: 800; color: var(--text-strong); }
+      .footer-bio { margin: 10px auto 0; max-width: 520px; line-height: 1.55; }
+      .footer-links { margin-top: 14px; line-height: 2; }
+      .share-label { margin-top: 26px; font-size: 15.5px; color: var(--text); font-weight: 600; }
+      .share-row { display: flex; gap: 12px; justify-content: center; margin-top: 12px; }
+      .share-btn { width: 52px; height: 52px; min-height: 52px; border-radius: 50%; border: 1.5px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; color: var(--text); background: transparent; cursor: pointer; padding: 0; line-height: 1; text-decoration: none; }
+      .share-btn svg { width: 22px; height: 22px; fill: currentColor; }
+      .share-btn:hover { color: var(--accent); border-color: var(--accent); }
+      .share-btn .icon-check { display: none; }
+      .share-btn.copied .icon-check { display: block; }
+      .share-btn.copied .icon-link { display: none; }
+      footer .copy { margin-top: 18px; }
+    
+      .back a { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+      .page-title { font-size: 30px; font-weight: 800; color: var(--text-strong); margin: 14px 0 6px; }
+      .updated { color: var(--muted); font-size: 14px; }
+    
+      .lang-switch { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; margin-right: 14px; }
+      .lang-switch a { color: var(--muted); text-decoration: none; }
+      .lang-switch a:hover { color: var(--accent); }
+      .lang-switch .lang-current { color: var(--text-strong); }
+      .lang-switch .lang-sep { color: var(--muted); font-weight: 400; }
+    </style>
+  </head>
+<body>
+    <div class="wrap">
+      <div style="display:flex;justify-content:flex-end;"><nav class="lang-switch" aria-label="Langue"><a href="/privacy/">EN</a><span class="lang-sep" aria-hidden="true">|</span><span class="lang-current" aria-current="true">FR</span></nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Basculer entre le mode clair et le mode sombre">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="themeToggleLabel">Mode sombre</span>
+        </button></div>
+
+      <p class="back"><a href="/fr/">← Retour à sergeoli.com</a></p>
+      <h1 class="page-title">Confidentialité</h1>
+
+      <section>
+        <h2>Ce qu’est ce site</h2>
+        <p>sergeoli.com est mon site personnel. J’y partage ce que je construis — de petits produits numériques créés avec l’IA — et l’avancement des projets. Il n’y a ni comptes utilisateurs, ni formulaires d’inscription, ni boutique sur ce site.</p>
+      </section>
+
+      <section>
+        <h2>Ce que ce site collecte</h2>
+        <p><strong>Mesure d’audience.</strong> Je compte les visites avec GoatCounter, un outil d’analyse respectueux de la vie privée. Il enregistre les pages consultées, le site d’origine (référent), le pays, ainsi que le type de navigateur et d’appareil, pour me permettre de voir si le site est lu. Il ne crée pas de profils publicitaires et ne vous suit pas d’un site à l’autre. Les statistiques ne sont visibles que par moi, derrière un identifiant.</p>
+        <p><strong>Cookies.</strong> Ce site ne dépose aucun cookie.</p>
+        <p><strong>Hébergement.</strong> Le site est hébergé sur GitHub Pages. Comme tout hébergeur, GitHub peut traiter les adresses IP des visiteurs dans ses journaux serveur, selon <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">la déclaration de confidentialité de GitHub</a>.</p>
+        <p><strong>Liens vers d’autres plateformes.</strong> Les boutons de ce site mènent à Instagram, Threads, YouTube, TikTok, Pinterest, Product Hunt, Indie Hackers et à mon site portfolio. Une fois le lien suivi, c’est la politique de confidentialité de la plateforme concernée qui s’applique.</p>
+      </section>
+
+      <section>
+        <h2>Avertissement</h2>
+        <p>Tout ce qui est publié ici est un journal personnel de construction en public : mon expérience, partagée au fur et à mesure. Les projets présentés sont en développement ou en validation ; rien n’est en vente sur ce site pour le moment, et rien ici ne constitue un conseil financier, juridique ou professionnel.</p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>Pour toute question sur cette page : contactez-moi sur Instagram ou Threads, @serge.oli225.</p>
+        <p class="updated">Dernière mise à jour : 22 décembre 2026.</p>
+      </section>
+
+      <footer>
+        <div class="footer-name">Serge-Olivier Konan</div>
+        <p class="footer-bio">Product Manager ivoirien, je construis de petits produits numériques simples avec l’IA — des trackers et des outils pour organiser, suivre et progresser. Tout est construit en public, un petit produit à la fois.</p>
+        <nav class="footer-links" aria-label="Plateformes">
+          <a href="https://www.instagram.com/serge.oli225" target="_blank" rel="noopener">Instagram</a> ·
+          <a href="https://www.threads.net/@serge.oli225" target="_blank" rel="noopener">Threads</a> ·
+          <a href="https://www.youtube.com/@serge.oli225" target="_blank" rel="noopener">YouTube</a> ·
+          <a href="https://www.tiktok.com/@serge.oli225" target="_blank" rel="noopener">TikTok</a> ·
+          <a href="https://www.pinterest.com/serge_oli225" target="_blank" rel="noopener">Pinterest</a> ·
+          <a href="https://www.producthunt.com/@serge_oli225" target="_blank" rel="noopener">Product Hunt</a> ·
+          <a href="https://www.indiehackers.com/serge_oli225" target="_blank" rel="noopener">Indie Hackers</a> ·
+          <a href="https://serge-olivierkonan.com" target="_blank" rel="noopener">Portfolio PM</a> ·
+          <a href="/fr/privacy/">Confidentialité</a>
+        </nav>
+        <p class="share-label">Partager ce site</p>
+        <div class="share-row">
+          <a class="share-btn" href="https://wa.me/?text=Serge-Olivier%20%7C%20PM%20%26%20AI%20Tools%20https%3A%2F%2Fsergeoli.com%2Ffr%2Fprivacy%2F" target="_blank" rel="noopener" aria-label="Partager sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg></a>
+          <a class="share-btn" href="https://www.threads.net/intent/post?text=Serge-Olivier%20%7C%20PM%20%26%20AI%20Tools%20https%3A%2F%2Fsergeoli.com%2Ffr%2Fprivacy%2F" target="_blank" rel="noopener" aria-label="Partager sur Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+          <a class="share-btn" href="mailto:?subject=Serge-Olivier%20%7C%20PM%20%26%20AI%20Tools&amp;body=%C3%80%20d%C3%A9couvrir%20%3A%20https%3A%2F%2Fsergeoli.com%2Ffr%2Fprivacy%2F" aria-label="Partager par e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm10 8.35L3.1 6h17.8L12 12.35zM21 8.24l-9 6.43-9-6.43V18h18V8.24z"/></svg></a>
+          <button class="share-btn" id="copyLinkBtn" type="button" aria-label="Copier le lien"><svg class="icon-link" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.59 13.41a1 1 0 0 0 1.41 1.41l4.24-4.24a5 5 0 1 0-7.07-7.07L7.4 5.28a1 1 0 1 0 1.42 1.42l1.77-1.77a3 3 0 1 1 4.24 4.24l-4.24 4.24zM13.41 10.59a1 1 0 0 0-1.41-1.41L7.76 13.42a5 5 0 1 0 7.07 7.07l1.77-1.77a1 1 0 1 0-1.42-1.42l-1.77 1.77a3 3 0 1 1-4.24-4.24l4.24-4.24z"/></svg><svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.55 15.89l-3.4-3.4a1 1 0 0 0-1.41 1.41l4.1 4.1a1 1 0 0 0 1.42 0l9.7-9.7a1 1 0 1 0-1.42-1.41l-9 9z"/></svg></button>
+        </div>
+        <div class="copy">© 2026 Serge-Olivier Konan. Tous droits réservés.</div>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById('themeToggle');
+        var label = document.getElementById('themeToggleLabel');
+
+        function systemDark() {
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function isDark() {
+          var t = root.getAttribute('data-theme');
+          if (t === 'dark') return true;
+          if (t === 'light') return false;
+          return systemDark();
+        }
+        function syncLabel() {
+          label.textContent = isDark() ? 'Mode clair' : 'Mode sombre';
+        }
+        syncLabel();
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          if (mq.addEventListener) mq.addEventListener('change', syncLabel);
+        }
+        btn.addEventListener('click', function () {
+          root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+          syncLabel();
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var btn = document.getElementById('copyLinkBtn');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          function done() {
+            btn.classList.add('copied');
+            btn.setAttribute('aria-label', 'Copied');
+            setTimeout(function () { btn.classList.remove('copied'); btn.setAttribute('aria-label', 'Copier le lien'); }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('https://sergeoli.com/fr/privacy/').then(done, done);
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = 'https://sergeoli.com/fr/privacy/';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      })();
+    </script>
+  <script data-goatcounter="https://sergeoli.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
