@@ -324,7 +324,38 @@
       .lang-switch .lang-current { color: var(--text-strong); }
       .lang-switch .lang-sep { color: var(--muted); font-weight: 400; }
     </style>
-  </head>
+  
+<style id="anim-layer">
+/* Animation layer added 2026-12-26 (Emil Kowalski rules + transitions.dev recipes + GSAP-style scroll reveal, vanilla).
+   Enter animations ease OUT, transform/opacity only, short durations. Theme-aware via site variables. */
+@keyframes so-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.hero .avatar, .hero h1, .hero .line, .hero .subline, .hero .hero-actions {
+  animation: so-rise .6s cubic-bezier(.22,1,.36,1) both;
+}
+.hero h1 { animation-delay: .08s; }
+.hero .line { animation-delay: .18s; }
+.hero .subline { animation-delay: .26s; }
+.hero .hero-actions { animation-delay: .36s; }
+.so-rv { opacity: 0; transform: translateY(18px); transition: opacity .55s cubic-bezier(.22,1,.36,1), transform .55s cubic-bezier(.22,1,.36,1); }
+.so-rv.so-in { opacity: 1; transform: translateY(0); }
+.btn { transition: transform .18s ease-out, box-shadow .18s ease-out, background-color .18s ease, border-color .18s ease, color .18s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(23,19,68,.16); }
+.btn:active { transform: scale(.97); }
+.project { transition: transform .2s ease-out, box-shadow .2s ease-out, border-color .2s ease-out; }
+.project:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(23,19,68,.12); border-color: var(--accent); }
+.follow-link { transition: background-color .18s ease-out, border-color .18s ease-out; }
+.follow-link:hover { background: var(--accent-soft); border-color: var(--accent); }
+.follow-link .arrow { display: inline-block; transition: transform .18s ease-out; }
+.follow-link:hover .arrow { transform: translateX(4px); }
+.share-btn { transition: transform .15s ease-out, background-color .18s ease, border-color .18s ease, color .18s ease; }
+.share-btn:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  .hero .avatar, .hero h1, .hero .line, .hero .subline, .hero .hero-actions { animation: none; }
+  .so-rv { opacity: 1; transform: none; transition: none; }
+  .btn, .project, .follow-link, .share-btn { transition: none; }
+}
+</style>
+</head>
   <body>
     <div class="wrap">
 
@@ -495,5 +526,22 @@
       })();
     </script>
   <script data-goatcounter="https://sergeoli.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script id="anim-layer-js">
+(function () {
+  var targets = document.querySelectorAll('section h2, section > p, .project, .follow-link, .follow-soon');
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  targets.forEach(function (el, i) {
+    el.classList.add('so-rv');
+    el.style.transitionDelay = Math.min((i % 3) * 80, 160) + 'ms';
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('so-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  targets.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
