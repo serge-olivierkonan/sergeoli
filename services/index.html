@@ -301,6 +301,78 @@
         html { scroll-behavior: auto; }
       }
     </style>
+    <style id="enquiry-layer">
+/* Enquiry form — new skin (2026-12-28). Lives in the CTA section of the Services page. */
+#enquiry [hidden] { display: none !important; }
+.enquiry-card {
+  margin-top: 18px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 28px 26px; box-shadow: var(--shadow);
+  scroll-margin-top: 20px;
+}
+@media (max-width: 560px) { .enquiry-card { padding: 24px 18px; } }
+.enquiry-intro { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.6; color: var(--text); max-width: 720px; }
+#enquiryForm { max-width: 720px; }
+#enquiryForm .hp { display: none !important; }
+.fq-head { font-size: 1.08rem; font-weight: 800; letter-spacing: -.015em; color: var(--text); margin: 30px 0 2px; }
+.fq { margin-top: 18px; }
+.fq-label { display: block; font-weight: 700; font-size: .95rem; line-height: 1.45; margin-bottom: 10px; color: var(--text); }
+.req { color: var(--accent-2); }
+.ftext {
+  width: 100%; font: inherit; font-size: 1rem; line-height: 1.5; color: var(--text);
+  background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.ftext:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+textarea.ftext { min-height: 92px; resize: vertical; }
+.opts { display: flex; flex-wrap: wrap; gap: 9px; }
+.opt { position: relative; display: inline-flex; max-width: 100%; }
+.opt input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.opt span {
+  display: inline-flex; align-items: center; max-width: 100%; padding: 10px 16px;
+  border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--surface);
+  color: var(--text); font-size: .93rem; font-weight: 600; line-height: 1.35;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+.opt:hover span { border-color: var(--accent); }
+.opt input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); }
+.opt input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.other-wrap { margin-top: 10px; }
+.svc-block {
+  margin-top: 22px; background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); padding: 4px 18px 20px;
+}
+.svc-block h4 {
+  margin: 16px 0 0; font-size: .78rem; font-weight: 800; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--accent-strong);
+}
+.ferr { color: #B3261E; font-size: .88rem; font-weight: 600; line-height: 1.5; margin: 9px 0 0; }
+html[data-theme="dark"] .ferr { color: #F2B8B5; }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) .ferr { color: #F2B8B5; } }
+.fq.has-err .ftext { border-color: #B3261E; }
+html[data-theme="dark"] .fq.has-err .ftext { border-color: #F2B8B5; }
+.consent { color: var(--muted); font-size: .88rem; line-height: 1.6; margin: 24px 0 14px; }
+.consent a { font-weight: 700; }
+.form-error {
+  background: #FDECEA; color: #7A1F1A; border: 1px solid #F2B8B5;
+  border-radius: var(--radius-sm); padding: 12px 14px; font-size: .92rem; line-height: 1.55; margin: 0 0 14px;
+}
+.form-error a { color: #7A1F1A; font-weight: 700; }
+html[data-theme="dark"] .form-error { background: #3A1D1A; color: #F5C6C2; border-color: #6E352F; }
+html[data-theme="dark"] .form-error a { color: #F5C6C2; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .form-error { background: #3A1D1A; color: #F5C6C2; border-color: #6E352F; }
+  html:not([data-theme]) .form-error a { color: #F5C6C2; }
+}
+#enquirySubmit[disabled] { opacity: .65; cursor: wait; }
+.enquiry-success {
+  max-width: 720px; margin-top: 20px; background: var(--accent-soft); border: 1px solid var(--accent);
+  border-radius: var(--radius-sm); padding: 20px; color: var(--text);
+}
+.enquiry-success p { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.6; }
+.enquiry-fallback { margin: 18px 0 0; font-size: .9rem; color: var(--muted); }
+.enquiry-fallback a { color: var(--accent-strong); font-weight: 700; text-decoration: none; word-break: break-all; }
+.enquiry-fallback a:hover { text-decoration: underline; }
+    </style>
     <style id="anim-layer">
 /* Animation layer — new skin (2026-12-28). Hero entrance + card hover/press states only,
    no scroll reveal. Enter animations ease OUT, transform/opacity only, short durations. */
@@ -462,11 +534,253 @@
           <div class="cta-card" id="cta-en">
             <h2>Ready when you are.</h2>
             <p>Tell me about your project by email — a few lines is enough. You'll get a fixed quote in writing, no commitment until you approve it. Work starts January 2027 for diaspora clients, March 2027 in Abidjan.</p>
-            <a class="btn btn-primary" href="mailto:hello@serge-olivierkonan.com?subject=Services%20enquiry">Send an enquiry
+            <a class="btn btn-primary" href="#enquiry">Send an enquiry
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <p class="mail">Questions first? Write to <a href="mailto:hello@serge-olivierkonan.com">hello@serge-olivierkonan.com</a></p>
           </div>
+        </div>
+
+        <div class="enquiry-card" id="enquiry">
+          <p class="enquiry-intro">Two minutes, mostly tapping. You’ll get a fixed quote in writing — no commitment until you approve it.</p>
+          <form id="enquiryForm" novalidate>
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <h3 class="fq-head">About you</h3>
+
+            <div class="fq" data-q="name">
+              <label class="fq-label" for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input class="ftext" type="text" id="f-name" autocomplete="name" />
+              <p class="ferr" data-err hidden>Please tell me your name.</p>
+            </div>
+
+            <div class="fq" data-q="email">
+              <label class="fq-label" for="f-email">Your email <span class="req" aria-hidden="true">*</span></label>
+              <input class="ftext" type="email" id="f-email" autocomplete="email" />
+              <p class="ferr" data-err data-msg-empty="Please give your email address." data-msg-invalid="That email address doesn’t look right — please check it." hidden></p>
+            </div>
+
+            <div class="fq" data-q="based">
+              <span class="fq-label" id="lbl-based">Where are you based? <span class="req" aria-hidden="true">*</span></span>
+              <div class="opts" role="radiogroup" aria-labelledby="lbl-based">
+                <label class="opt"><input type="radio" name="based" value="Abidjan" /><span>Abidjan</span></label>
+                <label class="opt"><input type="radio" name="based" value="Elsewhere in Côte d’Ivoire" /><span>Elsewhere in Côte d’Ivoire</span></label>
+                <label class="opt"><input type="radio" name="based" value="Abroad" /><span>Abroad</span></label>
+                <label class="opt"><input type="radio" name="based" value="Other" class="js-other" /><span>Other</span></label>
+              </div>
+              <div class="other-wrap" hidden>
+                <input class="ftext" type="text" data-other-text aria-label="Where are you based — please specify" placeholder="Please specify" />
+              </div>
+              <p class="ferr" data-err hidden>Please choose where you are based.</p>
+            </div>
+
+            <div class="fq" data-q="heard">
+              <span class="fq-label" id="lbl-heard">How did you hear about me?</span>
+              <div class="opts" role="radiogroup" aria-labelledby="lbl-heard">
+                <label class="opt"><input type="radio" name="heard" value="Google" /><span>Google</span></label>
+                <label class="opt"><input type="radio" name="heard" value="Instagram" /><span>Instagram</span></label>
+                <label class="opt"><input type="radio" name="heard" value="Threads" /><span>Threads</span></label>
+                <label class="opt"><input type="radio" name="heard" value="TikTok" /><span>TikTok</span></label>
+                <label class="opt"><input type="radio" name="heard" value="A recommendation" /><span>A recommendation</span></label>
+                <label class="opt"><input type="radio" name="heard" value="Other" class="js-other" /><span>Other</span></label>
+              </div>
+              <div class="other-wrap" hidden>
+                <input class="ftext" type="text" data-other-text aria-label="How did you hear about me — please specify" placeholder="Please specify" />
+              </div>
+            </div>
+
+            <h3 class="fq-head">What do you need?</h3>
+
+            <div class="fq" data-q="services">
+              <span class="fq-label" id="lbl-services">I’m interested in: <span class="req" aria-hidden="true">*</span></span>
+              <div class="opts" role="group" aria-labelledby="lbl-services">
+                <label class="opt"><input type="checkbox" name="svc" value="A website" data-svc="website" /><span>A website</span></label>
+                <label class="opt"><input type="checkbox" name="svc" value="WhatsApp Business setup" data-svc="whatsapp" /><span>WhatsApp Business setup</span></label>
+                <label class="opt"><input type="checkbox" name="svc" value="Google visibility" data-svc="google" /><span>Google visibility</span></label>
+                <label class="opt"><input type="checkbox" name="svc" value="AI coaching" data-svc="coaching" /><span>AI coaching</span></label>
+                <label class="opt"><input type="checkbox" name="svc" value="Not sure yet — I’d like advice" data-svc="notsure" /><span>Not sure yet — I’d like advice</span></label>
+              </div>
+              <p class="ferr" data-err hidden>Please tick at least one service.</p>
+            </div>
+
+            <div class="svc-block" data-block="website" hidden>
+              <h4>Website</h4>
+              <div class="fq" data-q="w_type">
+                <span class="fq-label">New website, or a fresh start for an existing one?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="w_type" value="Brand new" /><span>Brand new</span></label>
+                  <label class="opt"><input type="radio" name="w_type" value="Redesign" /><span>Redesign</span></label>
+                  <label class="opt"><input type="radio" name="w_type" value="Not sure" /><span>Not sure</span></label>
+                </div>
+              </div>
+              <div class="fq" data-q="w_ready">
+                <span class="fq-label">What do you already have ready?</span>
+                <div class="opts">
+                  <label class="opt"><input type="checkbox" name="w_ready" value="Domain name" /><span>Domain name</span></label>
+                  <label class="opt"><input type="checkbox" name="w_ready" value="Logo" /><span>Logo</span></label>
+                  <label class="opt"><input type="checkbox" name="w_ready" value="Photos" /><span>Photos</span></label>
+                  <label class="opt"><input type="checkbox" name="w_ready" value="Texts" /><span>Texts</span></label>
+                  <label class="opt"><input type="checkbox" name="w_ready" value="Nothing yet" /><span>Nothing yet</span></label>
+                </div>
+              </div>
+              <div class="fq" data-q="w_purpose">
+                <span class="fq-label">What is the site mainly for?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="w_purpose" value="Present my business" /><span>Present my business</span></label>
+                  <label class="opt"><input type="radio" name="w_purpose" value="Sell online" /><span>Sell online</span></label>
+                  <label class="opt"><input type="radio" name="w_purpose" value="Take bookings or enquiries" /><span>Take bookings or enquiries</span></label>
+                  <label class="opt"><input type="radio" name="w_purpose" value="Other" class="js-other" /><span>Other</span></label>
+                </div>
+                <div class="other-wrap" hidden>
+                  <input class="ftext" type="text" data-other-text aria-label="What is the site mainly for — please specify" placeholder="Please specify" />
+                </div>
+              </div>
+              <div class="fq" data-q="w_when">
+                <span class="fq-label">When would you like it live?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="w_when" value="As soon as possible" /><span>As soon as possible</span></label>
+                  <label class="opt"><input type="radio" name="w_when" value="Within 1–2 months" /><span>Within 1–2 months</span></label>
+                  <label class="opt"><input type="radio" name="w_when" value="Later — I’m planning ahead" /><span>Later — I’m planning ahead</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="svc-block" data-block="whatsapp" hidden>
+              <h4>WhatsApp Business</h4>
+              <div class="fq" data-q="a_use">
+                <span class="fq-label">Do you already use WhatsApp Business for your business?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="a_use" value="Yes, the Business app" /><span>Yes, the Business app</span></label>
+                  <label class="opt"><input type="radio" name="a_use" value="No, regular WhatsApp" /><span>No, regular WhatsApp</span></label>
+                  <label class="opt"><input type="radio" name="a_use" value="Not yet" /><span>Not yet</span></label>
+                </div>
+              </div>
+              <div class="fq" data-q="a_msgs">
+                <span class="fq-label">Roughly how many customer messages do you get per day?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="a_msgs" value="Under 10" /><span>Under 10</span></label>
+                  <label class="opt"><input type="radio" name="a_msgs" value="10–50" /><span>10–50</span></label>
+                  <label class="opt"><input type="radio" name="a_msgs" value="Over 50" /><span>Over 50</span></label>
+                  <label class="opt"><input type="radio" name="a_msgs" value="Not sure" /><span>Not sure</span></label>
+                </div>
+              </div>
+              <div class="fq" data-q="a_setup">
+                <span class="fq-label">What should be set up?</span>
+                <div class="opts">
+                  <label class="opt"><input type="checkbox" name="a_setup" value="Business profile" /><span>Business profile</span></label>
+                  <label class="opt"><input type="checkbox" name="a_setup" value="Product catalogue" /><span>Product catalogue</span></label>
+                  <label class="opt"><input type="checkbox" name="a_setup" value="Quick replies and greeting messages" /><span>Quick replies and greeting messages</span></label>
+                  <label class="opt"><input type="checkbox" name="a_setup" value="Click-to-chat links and QR codes" /><span>Click-to-chat links and QR codes</span></label>
+                  <label class="opt"><input type="checkbox" name="a_setup" value="Not sure — advise me" /><span>Not sure — advise me</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="svc-block" data-block="google" hidden>
+              <h4>Google visibility</h4>
+              <div class="fq" data-q="g_has">
+                <span class="fq-label">Does your business appear on Google Search and Maps with its own listing?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="g_has" value="Yes" /><span>Yes</span></label>
+                  <label class="opt"><input type="radio" name="g_has" value="No" /><span>No</span></label>
+                  <label class="opt"><input type="radio" name="g_has" value="Not sure" /><span>Not sure</span></label>
+                </div>
+              </div>
+              <div class="fq" data-q="g_claimed" id="g2wrap" hidden>
+                <span class="fq-label">Is that listing claimed and managed by you?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="g_claimed" value="Yes" /><span>Yes</span></label>
+                  <label class="opt"><input type="radio" name="g_claimed" value="No" /><span>No</span></label>
+                  <label class="opt"><input type="radio" name="g_claimed" value="Not sure" /><span>Not sure</span></label>
+                </div>
+              </div>
+              <div class="fq" data-q="g_needs">
+                <span class="fq-label">What do you need?</span>
+                <div class="opts">
+                  <label class="opt"><input type="checkbox" name="g_needs" value="Create my listing" /><span>Create my listing</span></label>
+                  <label class="opt"><input type="checkbox" name="g_needs" value="Fix or complete my listing" /><span>Fix or complete my listing</span></label>
+                  <label class="opt"><input type="checkbox" name="g_needs" value="Better photos" /><span>Better photos</span></label>
+                  <label class="opt"><input type="checkbox" name="g_needs" value="More customer reviews" /><span>More customer reviews</span></label>
+                  <label class="opt"><input type="checkbox" name="g_needs" value="Not sure — advise me" /><span>Not sure — advise me</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="svc-block" data-block="coaching" hidden>
+              <h4>AI coaching</h4>
+              <div class="fq" data-q="c_for">
+                <span class="fq-label">Who is the coaching for?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="c_for" value="Just me" /><span>Just me</span></label>
+                  <label class="opt"><input type="radio" name="c_for" value="Me and my team" /><span>Me and my team</span></label>
+                </div>
+              </div>
+              <div class="fq" data-q="c_use">
+                <span class="fq-label">What do you want to use AI for first?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="c_use" value="Writing and documents" /><span>Writing and documents</span></label>
+                  <label class="opt"><input type="radio" name="c_use" value="Customer messages" /><span>Customer messages</span></label>
+                  <label class="opt"><input type="radio" name="c_use" value="Marketing and social media" /><span>Marketing and social media</span></label>
+                  <label class="opt"><input type="radio" name="c_use" value="Organisation and admin" /><span>Organisation and admin</span></label>
+                  <label class="opt"><input type="radio" name="c_use" value="Not sure yet" /><span>Not sure yet</span></label>
+                  <label class="opt"><input type="radio" name="c_use" value="Other" class="js-other" /><span>Other</span></label>
+                </div>
+                <div class="other-wrap" hidden>
+                  <input class="ftext" type="text" data-other-text aria-label="What do you want to use AI for first — please specify" placeholder="Please specify" />
+                </div>
+              </div>
+              <div class="fq" data-q="c_meet">
+                <span class="fq-label">How would you like to meet?</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="c_meet" value="Video call" /><span>Video call</span></label>
+                  <label class="opt"><input type="radio" name="c_meet" value="In person in Abidjan (from March 2027)" /><span>In person in Abidjan (from March 2027)</span></label>
+                  <label class="opt"><input type="radio" name="c_meet" value="No preference" /><span>No preference</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="svc-block" data-block="notsure" hidden>
+              <h4>Not sure yet</h4>
+              <div class="fq" data-q="goal">
+                <label class="fq-label" for="f-goal">In a few words, what are you trying to achieve? <span class="req" aria-hidden="true">*</span></label>
+                <textarea class="ftext" id="f-goal" rows="3"></textarea>
+                <p class="ferr" data-err hidden>A few words help me point you in the right direction.</p>
+              </div>
+            </div>
+
+            <h3 class="fq-head">Wrap-up</h3>
+
+            <div class="fq" data-q="budget">
+              <span class="fq-label">Budget (optional)</span>
+              <div class="opts" data-budget="fcfa">
+                <label class="opt"><input type="radio" name="budget_fcfa" value="Under 50,000 FCFA" /><span>Under 50,000 FCFA</span></label>
+                <label class="opt"><input type="radio" name="budget_fcfa" value="50,000–150,000 FCFA" /><span>50,000–150,000 FCFA</span></label>
+                <label class="opt"><input type="radio" name="budget_fcfa" value="150,000–300,000 FCFA" /><span>150,000–300,000 FCFA</span></label>
+                <label class="opt"><input type="radio" name="budget_fcfa" value="300,000–600,000 FCFA" /><span>300,000–600,000 FCFA</span></label>
+                <label class="opt"><input type="radio" name="budget_fcfa" value="Over 600,000 FCFA" /><span>Over 600,000 FCFA</span></label>
+                <label class="opt"><input type="radio" name="budget_fcfa" value="Not sure yet" /><span>Not sure yet</span></label>
+              </div>
+              <div class="opts" data-budget="eur" hidden>
+                <label class="opt"><input type="radio" name="budget_eur" value="Under €300" /><span>Under €300</span></label>
+                <label class="opt"><input type="radio" name="budget_eur" value="€300–800" /><span>€300–800</span></label>
+                <label class="opt"><input type="radio" name="budget_eur" value="€800–1,500" /><span>€800–1,500</span></label>
+                <label class="opt"><input type="radio" name="budget_eur" value="Over €1,500" /><span>Over €1,500</span></label>
+                <label class="opt"><input type="radio" name="budget_eur" value="Not sure yet" /><span>Not sure yet</span></label>
+              </div>
+            </div>
+
+            <div class="fq" data-q="anything">
+              <label class="fq-label" for="f-anything">Anything else I should know?</label>
+              <textarea class="ftext" id="f-anything" rows="3"></textarea>
+            </div>
+
+            <p class="consent">I’ll reply to the email address you gave. Your answers are used only to prepare your quote. (<a href="/privacy/">Privacy</a>)</p>
+            <p class="form-error" id="formError" hidden>Something went wrong and your enquiry wasn’t sent. Please try again, or write to <a href="mailto:hello@serge-olivierkonan.com">hello@serge-olivierkonan.com</a>.</p>
+            <button class="btn btn-primary" type="submit" id="enquirySubmit">Send my enquiry</button>
+          </form>
+          <div class="enquiry-success" id="enquirySuccess" hidden>
+            <p>Thank you — your enquiry is on its way. I reply within two working days.</p>
+          </div>
+          <p class="enquiry-fallback">Prefer email? Write to <a href="mailto:hello@serge-olivierkonan.com">hello@serge-olivierkonan.com</a></p>
         </div>
       </section>
 
@@ -504,6 +818,198 @@
         btn.addEventListener('click', function () {
           root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
           syncLabel();
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var form = document.getElementById('enquiryForm');
+        if (!form) return;
+        var successBox = document.getElementById('enquirySuccess');
+        var formError = document.getElementById('formError');
+        var submitBtn = document.getElementById('enquirySubmit');
+        var YES = 'Yes';
+        var ABROAD = 'Abroad';
+
+        function q(name) { return form.querySelector('[data-q="' + name + '"]'); }
+        function radioVal(name) {
+          var el = form.querySelector('input[name="' + name + '"]:checked');
+          return el ? el.value : '';
+        }
+        function checkVals(name) {
+          var out = [];
+          form.querySelectorAll('input[name="' + name + '"]:checked').forEach(function (el) { out.push(el.value); });
+          return out;
+        }
+        function setErr(qname, msg) {
+          var wrap = q(qname);
+          if (!wrap) return;
+          var err = wrap.querySelector('[data-err]');
+          if (!err) return;
+          if (msg) {
+            if (typeof msg === 'string') err.textContent = msg;
+            err.hidden = false;
+            wrap.classList.add('has-err');
+          } else {
+            err.hidden = true;
+            wrap.classList.remove('has-err');
+          }
+        }
+        function hasSvc(key) {
+          var box = form.querySelector('input[name="svc"][data-svc="' + key + '"]');
+          return !!(box && box.checked);
+        }
+        function otherText(qname) {
+          var wrap = q(qname);
+          if (!wrap) return '';
+          var o = wrap.querySelector('.js-other');
+          var t = wrap.querySelector('[data-other-text]');
+          if (o && o.checked && t) return t.value.trim();
+          return '';
+        }
+
+        /* "Other" options reveal their text field only while selected */
+        form.querySelectorAll('.fq').forEach(function (fq) {
+          var wrap = fq.querySelector('.other-wrap');
+          var other = fq.querySelector('.js-other');
+          if (!wrap || !other) return;
+          fq.addEventListener('change', function () { wrap.hidden = !other.checked; });
+        });
+
+        /* Service blocks + "Not sure yet" mutual exclusion */
+        var svcBoxes = form.querySelectorAll('input[name="svc"]');
+        function syncBlocks() {
+          svcBoxes.forEach(function (box) {
+            var block = form.querySelector('[data-block="' + box.getAttribute('data-svc') + '"]');
+            if (block) block.hidden = !box.checked;
+          });
+        }
+        svcBoxes.forEach(function (box) {
+          box.addEventListener('change', function () {
+            if (box.checked && box.getAttribute('data-svc') === 'notsure') {
+              svcBoxes.forEach(function (b) { if (b !== box) b.checked = false; });
+            } else if (box.checked) {
+              svcBoxes.forEach(function (b) { if (b.getAttribute('data-svc') === 'notsure') b.checked = false; });
+            }
+            setErr('services', null);
+            syncBlocks();
+          });
+        });
+        syncBlocks();
+
+        /* Google G2 appears only when G1 = Yes */
+        var g2 = document.getElementById('g2wrap');
+        form.querySelectorAll('input[name="g_has"]').forEach(function (r) {
+          r.addEventListener('change', function () { g2.hidden = radioVal('g_has') !== YES; });
+        });
+
+        /* Budget bands follow the "based" answer */
+        var bFcfa = form.querySelector('[data-budget="fcfa"]');
+        var bEur = form.querySelector('[data-budget="eur"]');
+        function syncBudget() {
+          var abroad = radioVal('based') === ABROAD;
+          bEur.hidden = !abroad;
+          bFcfa.hidden = abroad;
+          (abroad ? bFcfa : bEur).querySelectorAll('input[type="radio"]').forEach(function (r) { r.checked = false; });
+        }
+        form.querySelectorAll('input[name="based"]').forEach(function (r) {
+          r.addEventListener('change', function () { setErr('based', null); syncBudget(); });
+        });
+
+        /* Clear a question's error as soon as it is answered */
+        document.getElementById('f-name').addEventListener('input', function () { setErr('name', null); });
+        document.getElementById('f-email').addEventListener('input', function () { setErr('email', null); });
+        document.getElementById('f-goal').addEventListener('input', function () { setErr('goal', null); });
+
+        function validate() {
+          var firstBad = null;
+          function bad(qname, msg) { setErr(qname, msg || true); if (!firstBad) firstBad = q(qname); }
+          if (!document.getElementById('f-name').value.trim()) bad('name'); else setErr('name', null);
+          var email = document.getElementById('f-email').value.trim();
+          var emailErr = q('email').querySelector('[data-err]');
+          if (!email) bad('email', emailErr.getAttribute('data-msg-empty'));
+          else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad('email', emailErr.getAttribute('data-msg-invalid'));
+          else setErr('email', null);
+          if (!radioVal('based')) bad('based'); else setErr('based', null);
+          if (!checkVals('svc').length) bad('services'); else setErr('services', null);
+          if (hasSvc('notsure') && !document.getElementById('f-goal').value.trim()) bad('goal'); else setErr('goal', null);
+          if (firstBad) {
+            firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            var inp = firstBad.querySelector('input, textarea');
+            if (inp) inp.focus({ preventScroll: true });
+          }
+          return !firstBad;
+        }
+
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          formError.hidden = true;
+          if (!validate()) return;
+          var payload = {};
+          var ot;
+          payload['Name'] = document.getElementById('f-name').value.trim();
+          payload['Email'] = document.getElementById('f-email').value.trim();
+          payload['Based in'] = radioVal('based');
+          ot = otherText('based'); if (ot) payload['Based in (other)'] = ot;
+          if (radioVal('heard')) payload['Heard about me via'] = radioVal('heard');
+          ot = otherText('heard'); if (ot) payload['Heard about me via (other)'] = ot;
+          payload['Interested in'] = checkVals('svc').join(', ');
+          if (hasSvc('website')) {
+            if (radioVal('w_type')) payload['Website — new or redesign'] = radioVal('w_type');
+            var ready = checkVals('w_ready');
+            if (ready.length) payload['Website — already has ready'] = ready.join(', ');
+            if (radioVal('w_purpose')) payload['Website — main purpose'] = radioVal('w_purpose');
+            ot = otherText('w_purpose'); if (ot) payload['Website — main purpose (other)'] = ot;
+            if (radioVal('w_when')) payload['Website — wanted live'] = radioVal('w_when');
+          }
+          if (hasSvc('whatsapp')) {
+            if (radioVal('a_use')) payload['WhatsApp — already uses it'] = radioVal('a_use');
+            if (radioVal('a_msgs')) payload['WhatsApp — messages per day'] = radioVal('a_msgs');
+            var setup = checkVals('a_setup');
+            if (setup.length) payload['WhatsApp — to set up'] = setup.join(', ');
+          }
+          if (hasSvc('google')) {
+            if (radioVal('g_has')) payload['Google — has a listing'] = radioVal('g_has');
+            if (radioVal('g_has') === YES && radioVal('g_claimed')) payload['Google — listing claimed'] = radioVal('g_claimed');
+            var needs = checkVals('g_needs');
+            if (needs.length) payload['Google — needs'] = needs.join(', ');
+          }
+          if (hasSvc('coaching')) {
+            if (radioVal('c_for')) payload['Coaching — for'] = radioVal('c_for');
+            if (radioVal('c_use')) payload['Coaching — first AI use'] = radioVal('c_use');
+            ot = otherText('c_use'); if (ot) payload['Coaching — first AI use (other)'] = ot;
+            if (radioVal('c_meet')) payload['Coaching — meeting'] = radioVal('c_meet');
+          }
+          if (hasSvc('notsure')) payload['Goal (not sure yet)'] = document.getElementById('f-goal').value.trim();
+          var budget = radioVal('budget_fcfa') || radioVal('budget_eur');
+          if (budget) payload['Budget'] = budget;
+          var anything = document.getElementById('f-anything').value.trim();
+          if (anything) payload['Anything else'] = anything;
+          payload['_replyto'] = payload['Email'];
+          payload['_subject'] = 'New enquiry — sergeoli.com';
+          payload['_template'] = 'table';
+          payload['_captcha'] = 'false';
+          payload['_honey'] = '';
+
+          submitBtn.disabled = true;
+          var originalLabel = submitBtn.textContent;
+          submitBtn.textContent = 'Sending…';
+          fetch('https://formsubmit.co/ajax/hello@serge-olivierkonan.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            if (!res.ok) throw new Error('send failed');
+            form.hidden = true;
+            successBox.hidden = false;
+            successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }).catch(function () {
+            formError.hidden = false;
+            formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }).finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel;
+          });
         });
       })();
     </script>
