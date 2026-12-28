@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <title>Page not found — sergeoli.com · Page introuvable</title>
+    <meta name="description" content="This page has moved or never existed. · Cette page a été déplacée ou n'a jamais existé." />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --radius: 18px;
+        --radius-sm: 12px;
+        --bg: #F4F5F7;
+        --surface: #FFFFFF;
+        --surface-2: #F8F9FA;
+        --surface-3: #EEF2F0;
+        --text: #0F1B2D;
+        --muted: #5B6B82;
+        --muted-2: #8492A6;
+        --line: #E3E7EE;
+        --line-strong: #D0D7E3;
+        --accent: #0E7A5F;
+        --accent-strong: #0A5E49;
+        --accent-soft: #E6F4EF;
+        --accent-2: #C75B12;
+        --accent-2-soft: #FDF0E6;
+        --nav-bg: rgba(255,255,255,.92);
+        --hero-bg: #0F1B2D;
+        --hero-text: #FFFFFF;
+        --hero-muted: #B9C4D6;
+        --hero-accent: #7ED3B2;
+        --shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.06);
+        --shadow-lg: 0 12px 32px rgba(16,24,40,.10);
+        color-scheme: light;
+      }
+      html[data-theme="dark"] {
+        --bg: #0B1120;
+        --surface: #121A2E;
+        --surface-2: #162036;
+        --surface-3: #1A2A22;
+        --text: #EDF1F7;
+        --muted: #A6B0C2;
+        --muted-2: #7E8AA0;
+        --line: #22304F;
+        --line-strong: #2E4066;
+        --accent: #2FBF8F;
+        --accent-strong: #5ED3AB;
+        --accent-soft: #143328;
+        --accent-2: #F09A5A;
+        --accent-2-soft: #33200F;
+        --nav-bg: rgba(11,17,32,.92);
+        --hero-bg: #080E1A;
+        --hero-text: #FFFFFF;
+        --hero-muted: #9AA8BF;
+        --hero-accent: #7ED3B2;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+        --shadow-lg: 0 12px 32px rgba(0,0,0,.4);
+        color-scheme: dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) {
+          --bg: #0B1120;
+          --surface: #121A2E;
+          --surface-2: #162036;
+          --surface-3: #1A2A22;
+          --text: #EDF1F7;
+          --muted: #A6B0C2;
+          --muted-2: #7E8AA0;
+          --line: #22304F;
+          --line-strong: #2E4066;
+          --accent: #2FBF8F;
+          --accent-strong: #5ED3AB;
+          --accent-soft: #143328;
+          --accent-2: #F09A5A;
+          --accent-2-soft: #33200F;
+          --nav-bg: rgba(11,17,32,.92);
+          --hero-bg: #080E1A;
+          --hero-text: #FFFFFF;
+          --hero-muted: #9AA8BF;
+          --hero-accent: #7ED3B2;
+          --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+          --shadow-lg: 0 12px 32px rgba(0,0,0,.4);
+          color-scheme: dark;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        overflow-x: clip;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        transition: background .25s ease, color .25s ease;
+      }
+      a { color: var(--accent-strong); }
+      img { display: block; max-width: 100%; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+      /* ---------- Site header: brand, tools, nav ---------- */
+      .site-head { padding-top: 18px; }
+      .head-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 1.05rem;
+        letter-spacing: -.02em;
+        color: var(--text);
+        text-decoration: none;
+        line-height: 1.2;
+      }
+      .brand span { color: var(--accent); }
+      .head-tools {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+      }
+      .theme-toggle svg { width: 18px; height: 18px; flex: none; }
+      .theme-toggle .icon-sun { display: none; }
+      html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+      html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) .theme-toggle .icon-sun { display: block; }
+        html:not([data-theme]) .theme-toggle .icon-moon { display: none; }
+      }
+      .site-links { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 14px; }
+      .site-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: .92rem;
+        font-weight: 600;
+        padding: 9px 13px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.5rem;
+      }
+      .site-links a:hover { color: var(--text); }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 2.75rem;
+        font-weight: 700;
+        font-size: .95rem;
+        text-decoration: none;
+        border-radius: 12px;
+        padding: 12px 22px;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .btn svg { width: 19px; height: 19px; flex: none; }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: var(--accent-strong); }
+      html[data-theme="dark"] .btn-primary { color: #06130D; }
+      html[data-theme="dark"] .btn-primary:hover { color: #06130D; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) .btn-primary { color: #06130D; }
+      }
+      .btn-dark { background: var(--text); color: var(--bg); white-space: nowrap; }
+      .btn-dark:hover { opacity: .88; }
+      .btn-dark svg { width: 16px; height: 16px; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 56px; }
+      @media (max-width: 560px) { .wrap { padding: 0 16px 48px; } }
+
+      .page-title {
+        font-size: clamp(1.9rem, 5.6vw, 2.55rem);
+        line-height: 1.12; letter-spacing: -.03em; font-weight: 800;
+        margin: 40px 0 0; color: var(--text);
+      }
+      .page-title .fr-line { color: var(--muted); }
+      .nf-code {
+        font-family: "Newsreader", Georgia, serif;
+        font-style: italic;
+        color: var(--accent);
+        font-size: 1.15rem;
+        margin: 34px 0 0;
+      }
+      .nf-line { color: var(--muted); font-size: 1.05rem; line-height: 1.65; margin: 14px 0 0; max-width: 560px; }
+      .nf-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding-top: 26px; text-align: center; }
+      .footer-name { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
+      .footer-bio { color: var(--muted); font-weight: 600; margin: 6px auto 0; font-size: .98rem; max-width: 520px; line-height: 1.55; }
+      .footer-links { margin-top: 20px; font-weight: 700; font-size: .95rem; line-height: 2.1; color: var(--muted-2); }
+      .footer-links a {
+        color: var(--text); text-decoration: none; display: inline-block;
+        min-height: 36px; line-height: 36px; padding: 0 2px;
+      }
+      .footer-links a:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; }
+      .share-label { margin-top: 26px; font-size: .95rem; color: var(--text); font-weight: 600; }
+      .share-row { display: flex; gap: 12px; justify-content: center; margin-top: 12px; }
+      .share-btn {
+        width: 52px; height: 52px; min-height: 52px; border-radius: 50%;
+        border: 1.5px solid var(--line-strong);
+        display: inline-flex; align-items: center; justify-content: center;
+        color: var(--text); background: transparent; cursor: pointer; padding: 0; line-height: 1; text-decoration: none;
+      }
+      .share-btn svg { width: 22px; height: 22px; fill: currentColor; }
+      .share-btn:hover { color: var(--accent-strong); border-color: var(--accent); }
+      .share-btn .icon-check { display: none; }
+      .share-btn.copied .icon-check { display: block; }
+      .share-btn.copied .icon-link { display: none; }
+      footer .copy { color: var(--muted-2); font-size: .85rem; margin-top: 18px; }
+
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="site-head">
+        <div class="head-top">
+          <a class="brand" href="/">serge<span>oli</span>.com</a>
+          <div class="head-tools">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark mode">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              <span id="themeToggleLabel">Dark mode</span>
+            </button>
+          </div>
+        </div>
+        <nav class="site-links" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/services/">Services</a>
+          <a href="/about/">About &amp; contacts</a>
+        </nav>
+      </header>
+
+      <main>
+        <p class="nf-code">404</p>
+        <h1 class="page-title">Page not found<br /><span class="fr-line">Page introuvable</span></h1>
+        <p class="nf-line">The page you're looking for has moved or never existed.</p>
+        <p class="nf-line" lang="fr">La page que vous cherchez a été déplacée ou n'a jamais existé.</p>
+        <div class="nf-actions">
+          <a class="btn btn-primary" href="/">Home</a>
+          <a class="btn btn-dark" href="/fr/">Accueil</a>
+          <a class="btn btn-dark" href="/services/">Services</a>
+        </div>
+      </main>
+
+      <footer>
+        <div class="footer-name">Serge-Olivier Konan</div>
+        <p class="footer-bio">Connected devices &amp; IoT PM | AI tools builder</p>
+        <nav class="footer-links" aria-label="Platforms">
+          <a href="https://www.instagram.com/serge.oli225" target="_blank" rel="noopener">Instagram</a> ·
+          <a href="https://www.threads.net/@serge.oli225" target="_blank" rel="noopener">Threads</a> ·
+          <a href="https://www.youtube.com/@serge.oli225" target="_blank" rel="noopener">YouTube</a> ·
+          <a href="https://www.tiktok.com/@serge.oli225" target="_blank" rel="noopener">TikTok</a> ·
+          <a href="https://www.pinterest.com/serge_oli225" target="_blank" rel="noopener">Pinterest</a> ·
+          <a href="https://www.producthunt.com/@serge_oli225" target="_blank" rel="noopener">Product Hunt</a> ·
+          <a href="https://www.indiehackers.com/serge_oli225" target="_blank" rel="noopener">Indie Hackers</a> ·
+          <a href="https://serge-olivierkonan.com" target="_blank" rel="noopener">PM portfolio</a> ·
+          <a href="/privacy/">Privacy</a>
+        </nav>
+        <p class="share-label">Share this site</p>
+        <div class="share-row">
+          <a class="share-btn" href="https://wa.me/?text=Serge-Olivier%20%7C%20PM%20%26%20AI%20Tools%20https%3A%2F%2Fsergeoli.com" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg></a>
+          <a class="share-btn" href="https://www.threads.net/intent/post?text=Serge-Olivier%20%7C%20PM%20%26%20AI%20Tools%20https%3A%2F%2Fsergeoli.com" target="_blank" rel="noopener" aria-label="Share on Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+          <a class="share-btn" href="mailto:?subject=Serge-Olivier%20%7C%20PM%20%26%20AI%20Tools&amp;body=Check%20this%20out%3A%20https%3A%2F%2Fsergeoli.com" aria-label="Share by email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm10 8.35L3.1 6h17.8L12 12.35zM21 8.24l-9 6.43-9-6.43V18h18V8.24z"/></svg></a>
+          <button class="share-btn" id="copyLinkBtn" type="button" aria-label="Copy link"><svg class="icon-link" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.59 13.41a1 1 0 0 0 1.41 1.41l4.24-4.24a5 5 0 1 0-7.07-7.07L7.4 5.28a1 1 0 1 0 1.42 1.42l1.77-1.77a3 3 0 1 1 4.24 4.24l-4.24 4.24zM13.41 10.59a1 1 0 0 0-1.41-1.41L7.76 13.42a5 5 0 1 0 7.07 7.07l1.77-1.77a1 1 0 1 0-1.42-1.42l-1.77 1.77a3 3 0 1 1-4.24-4.24l4.24-4.24z"/></svg><svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.55 15.89l-3.4-3.4a1 1 0 0 0-1.41 1.41l4.1 4.1a1 1 0 0 0 1.42 0l9.7-9.7a1 1 0 1 0-1.42-1.41l-9 9z"/></svg></button>
+        </div>
+        <div class="copy">© 2026 Serge-Olivier Konan. All rights reserved.</div>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById('themeToggle');
+        var label = document.getElementById('themeToggleLabel');
+
+        function systemDark() {
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function isDark() {
+          var t = root.getAttribute('data-theme');
+          if (t === 'dark') return true;
+          if (t === 'light') return false;
+          return systemDark();
+        }
+        function syncLabel() {
+          label.textContent = isDark() ? 'Light mode' : 'Dark mode';
+        }
+        syncLabel();
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          if (mq.addEventListener) mq.addEventListener('change', syncLabel);
+        }
+        btn.addEventListener('click', function () {
+          root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+          syncLabel();
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var btn = document.getElementById('copyLinkBtn');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          function done() {
+            btn.classList.add('copied');
+            btn.setAttribute('aria-label', 'Copied');
+            setTimeout(function () { btn.classList.remove('copied'); btn.setAttribute('aria-label', 'Copy link'); }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('https://sergeoli.com').then(done, done);
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = 'https://sergeoli.com';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      })();
+    </script>
+    <script data-goatcounter="https://sergeoli.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </body>
+</html>

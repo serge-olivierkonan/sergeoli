@@ -254,6 +254,10 @@
       @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
       @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
       .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+      .faq-list { display: grid; gap: 14px; max-width: 780px; }
+      .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); min-width: 0; }
+      .faq-item h3 { font-size: 1.05rem; letter-spacing: -.015em; margin: 0 0 6px; line-height: 1.35; color: var(--text); }
+      .faq-item p { color: var(--muted); font-size: .96rem; margin: 0; line-height: 1.65; }
       .step .n {
         width: 34px; height: 34px; border-radius: 50%; background: var(--text); color: var(--bg);
         display: grid; place-items: center; font-weight: 800; font-size: .92rem; margin-bottom: 12px;
@@ -517,6 +521,38 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
           <div class="step"><div class="n">2</div><h3>Call &amp; fixed quote</h3><p>You get one price, in writing, before anything starts.</p></div>
           <div class="step"><div class="n">3</div><h3>Build</h3><p>Mockup first, your approval, then the real thing.</p></div>
           <div class="step"><div class="n">4</div><h3>Launch &amp; handover</h3><p>Live, with a short training so you're never dependent on me.</p></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="sec-head">
+          <h2>Questions, answered</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>How much does a website cost?</h3>
+            <p>Fixed prices, quoted in writing before we start. Websites in Côte d'Ivoire start at 300,000 FCFA; projects for the diaspora start at $950. No hourly billing, no surprises.</p>
+          </div>
+          <div class="faq-item">
+            <h3>When do I pay?</h3>
+            <p>Nothing now. Enquiries are free. Work starts in January 2027 for diaspora clients and March 2027 in Abidjan, and payment only begins when the work does — 50% to start, 50% at launch.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How long does a website take?</h3>
+            <p>About two weeks for a standard small-business site, once work starts and I have your content — logo, photos and texts.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What do you need from me?</h3>
+            <p>Your logo, photos and texts if you have them, and about 30 minutes to answer a few questions. If something is missing, I'll tell you exactly what would help.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Do you work in French and English?</h3>
+            <p>Yes, both. Your site can be in French, in English, or bilingual.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What if I need changes later?</h3>
+            <p>Optional monthly care plans cover updates and small changes — or just come back whenever you need a one-off change.</p>
+          </div>
         </div>
       </section>
 
@@ -990,6 +1026,8 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
           payload['_template'] = 'table';
           payload['_captcha'] = 'false';
           payload['_honey'] = '';
+          payload['_autoresponse_subject'] = 'Your enquiry — sergeoli.com · Votre demande — sergeoli.com';
+          payload['_autoresponse'] = 'Hello,\nThank you for your enquiry — it has arrived safely. I reply personally, usually within two working days, with a fixed quote in writing. No commitment until you approve it.\n— Serge-Olivier Konan, sergeoli.com\n\nBonjour,\nMerci pour votre demande — elle est bien arrivée. Je réponds personnellement, en général sous deux jours ouvrés, avec un devis ferme par écrit. Aucun engagement tant que vous ne l\'avez pas validé.\n— Serge-Olivier Konan, sergeoli.com';
 
           submitBtn.disabled = true;
           var originalLabel = submitBtn.textContent;

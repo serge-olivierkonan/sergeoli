@@ -254,6 +254,10 @@
       @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
       @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
       .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+      .faq-list { display: grid; gap: 14px; max-width: 780px; }
+      .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); min-width: 0; }
+      .faq-item h3 { font-size: 1.05rem; letter-spacing: -.015em; margin: 0 0 6px; line-height: 1.35; color: var(--text); }
+      .faq-item p { color: var(--muted); font-size: .96rem; margin: 0; line-height: 1.65; }
       .step .n {
         width: 34px; height: 34px; border-radius: 50%; background: var(--text); color: var(--bg);
         display: grid; place-items: center; font-weight: 800; font-size: .92rem; margin-bottom: 12px;
@@ -517,6 +521,38 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
           <div class="step"><div class="n">2</div><h3>Appel et devis fixe</h3><p>Un seul prix, par écrit, avant tout commencement.</p></div>
           <div class="step"><div class="n">3</div><h3>Réalisation</h3><p>La maquette d'abord, votre validation, puis le produit final.</p></div>
           <div class="step"><div class="n">4</div><h3>Mise en ligne et passation</h3><p>En service, avec une courte formation pour ne jamais dépendre de moi.</p></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="sec-head">
+          <h2>Questions fréquentes</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Combien coûte un site web ?</h3>
+            <p>Des prix fermes, annoncés par écrit avant de commencer. En Côte d'Ivoire, un site démarre à 300 000 FCFA ; pour la diaspora, les projets commencent à 950 $. Aucune facturation à l'heure, aucune surprise.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Quand dois-je payer ?</h3>
+            <p>Rien pour le moment. La demande est gratuite. Les travaux commencent en janvier 2027 pour la diaspora et en mars 2027 à Abidjan, et le paiement ne commence qu'avec les travaux : 50 % au démarrage, 50 % à la mise en ligne.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Combien de temps faut-il pour un site ?</h3>
+            <p>Environ deux semaines pour un site standard d'entreprise, une fois le chantier ouvert et vos contenus reçus : logo, photos et textes.</p>
+          </div>
+          <div class="faq-item">
+            <h3>De quoi avez-vous besoin de ma part ?</h3>
+            <p>Votre logo, vos photos et vos textes si vous les avez, et une trentaine de minutes pour répondre à quelques questions. S'il manque quelque chose, je vous dirai exactement ce qui serait utile.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Travaillez-vous en français et en anglais ?</h3>
+            <p>Oui, dans les deux langues. Votre site peut être en français, en anglais, ou bilingue.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Et si je veux des modifications plus tard ?</h3>
+            <p>Des formules d'entretien mensuelles couvrent les mises à jour et les petites modifications. Vous pouvez aussi revenir ponctuellement, quand le besoin se présente.</p>
+          </div>
         </div>
       </section>
 
@@ -990,6 +1026,8 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
           payload['_template'] = 'table';
           payload['_captcha'] = 'false';
           payload['_honey'] = '';
+          payload['_autoresponse_subject'] = 'Your enquiry — sergeoli.com · Votre demande — sergeoli.com';
+          payload['_autoresponse'] = 'Hello,\nThank you for your enquiry — it has arrived safely. I reply personally, usually within two working days, with a fixed quote in writing. No commitment until you approve it.\n— Serge-Olivier Konan, sergeoli.com\n\nBonjour,\nMerci pour votre demande — elle est bien arrivée. Je réponds personnellement, en général sous deux jours ouvrés, avec un devis ferme par écrit. Aucun engagement tant que vous ne l\'avez pas validé.\n— Serge-Olivier Konan, sergeoli.com';
 
           submitBtn.disabled = true;
           var originalLabel = submitBtn.textContent;
