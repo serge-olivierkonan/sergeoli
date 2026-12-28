@@ -601,7 +601,6 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
         <div class="enquiry-card" id="enquiry">
           <p class="enquiry-intro">Deux minutes, en cochant des cases pour l'essentiel. Vous recevrez un devis ferme par écrit, sans aucun engagement tant que vous ne l'avez pas validé.</p>
           <form id="enquiryForm" novalidate>
-            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
             <h3 class="fq-head">Vous</h3>
 
@@ -1067,18 +1066,11 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
           if (budget) payload['Budget'] = budget;
           var anything = document.getElementById('f-anything').value.trim();
           if (anything) payload['Autre chose'] = anything;
-          payload['_replyto'] = payload['E-mail'];
-          payload['_subject'] = 'New enquiry — sergeoli.com';
-          payload['_template'] = 'table';
-          payload['_captcha'] = 'false';
-          payload['_honey'] = '';
-          payload['_autoresponse_subject'] = 'Your enquiry — sergeoli.com · Votre demande — sergeoli.com';
-          payload['_autoresponse'] = 'Hello,\nThank you for your enquiry — it has arrived safely. I reply personally, usually within two working days, with a fixed quote in writing. No commitment until you approve it.\n— Serge-Olivier Konan, sergeoli.com\n\nBonjour,\nMerci pour votre demande — elle est bien arrivée. Je réponds personnellement, en général sous deux jours ouvrés, avec un devis ferme par écrit. Aucun engagement tant que vous ne l\'avez pas validé.\n— Serge-Olivier Konan, sergeoli.com';
 
           submitBtn.disabled = true;
           var originalLabel = submitBtn.textContent;
           submitBtn.textContent = 'Envoi en cours…';
-          fetch('https://formsubmit.co/ajax/hello@serge-olivierkonan.com', {
+          fetch('https://osforms.com/api/v1/f/INAnmlIirya0', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify(payload)
