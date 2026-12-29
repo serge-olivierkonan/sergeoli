@@ -506,6 +506,40 @@
         </div>
       </section>
 
+      <style>
+        .wl { margin: 26px 0 6px; }
+        .wl-card { background: var(--surface); border: 1px solid var(--border, rgba(120,135,160,.25)); border-radius: 18px; padding: 26px 24px; }
+        .wl-card h2 { margin: 0 0 8px; }
+        .wl-promise { color: var(--muted); margin: 0 0 18px; }
+        .wl-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .wl-row input[type="email"], .wl-row select { flex: 1 1 200px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border, rgba(120,135,160,.35)); background: var(--bg); color: var(--text); font: inherit; }
+        .wl-consent { display: flex; gap: 9px; align-items: flex-start; margin: 14px 0 4px; color: var(--muted); font-size: .95em; }
+        .wl-consent input { margin-top: 3px; }
+        .wl-small { color: var(--muted); font-size: .9em; margin: 8px 0 0; }
+        .wl-err { color: #B3261E; margin: 10px 0 0; }
+        .wl-ok { border: 1px solid var(--accent); border-radius: 12px; padding: 14px 16px; }
+      </style>
+      <section class="wl" aria-labelledby="wl-heading">
+        <div class="wl-card">
+          <h2 id="wl-heading">Rejoindre la liste</h2>
+          <p class="wl-promise">Nouveaux outils, services et opportunités : soyez les premiers informés, au maximum un e-mail par mois.</p>
+          <form id="wl-form" novalidate>
+            <div class="wl-row">
+              <input type="email" id="wl-email" autocomplete="email" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail" />
+              <select id="wl-interest" aria-label="Ce qui m'intéresse">
+                <option>Nouveaux outils et trackers</option>
+                <option>Services web et numériques</option>
+                <option>Les deux</option>
+              </select>
+              <button class="btn btn-primary" type="submit" id="wl-btn">Rejoindre la liste</button>
+            </div>
+            <label class="wl-consent"><input type="checkbox" id="wl-consent" /> <span>Me prévenir par e-mail lors d'un lancement. Un e-mail par mois maximum, aucun spam.</span></label>
+            <p class="wl-err" id="wl-err" hidden>Un problème est survenu. Réessayez, ou écrivez à hello@serge-olivierkonan.com.</p>
+            <p class="wl-small">Aucun spam. Désinscription à tout moment.</p>
+          </form>
+          <div class="wl-ok" id="wl-ok" hidden>Vous êtes sur la liste. Surveillez votre boîte mail pour l'e-mail de confirmation.</div>
+        </div>
+      </section>
       <footer class="svc-foot">
         <span class="f-brand">serge<span>oli</span>.com</span>
         <span>© 2026 Serge-Olivier Konan</span>
@@ -554,5 +588,41 @@
       if (to !== cur) window.goatcounter.count({ path: 'lang-switch-to-' + to, title: 'Language switch', event: true });
     });
     </script>
-  </body>
+  <script>
+      (function () {
+        var form = document.getElementById('wl-form');
+        var btn = document.getElementById('wl-btn');
+        var errBox = document.getElementById('wl-err');
+        var okBox = document.getElementById('wl-ok');
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          errBox.hidden = true;
+          var email = document.getElementById('wl-email').value.trim();
+          var consent = document.getElementById('wl-consent').checked;
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !consent) { errBox.hidden = false; return; }
+          var payload = {};
+          payload['Email'] = email;
+          payload['Intérêt'] = document.getElementById('wl-interest').value;
+          payload['Consentement'] = 'Oui';
+          btn.disabled = true;
+          var original = btn.textContent;
+          btn.textContent = 'Envoi…';
+          fetch('https://osforms.com/api/v1/f/0sI11MzLy7Z4', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            if (!res.ok) throw new Error('send failed');
+            form.hidden = true;
+            okBox.hidden = false;
+          }).catch(function () {
+            errBox.hidden = false;
+          }).finally(function () {
+            btn.disabled = false;
+            btn.textContent = original;
+          });
+        });
+      })();
+      </script>
+</body>
 </html>
