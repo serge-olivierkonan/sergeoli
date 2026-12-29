@@ -1384,8 +1384,11 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
       });
     }).then(function (res) {
       if (res.status === 200 && res.data.reply) {
-        convo.push({ role: 'assistant', text: res.data.reply }); saveConvo();
-        addMsg(res.data.reply, 'bot');
+        var doors = res.data.reply.indexOf('[[doors]]') !== -1;
+        var clean = res.data.reply.replace(/\[\[doors\]\]/g, '').replace(/\s+$/, '');
+        convo.push({ role: 'assistant', text: clean, doors: doors }); saveConvo();
+        addMsg(clean, 'bot');
+        if (doors) addDoors();
       } else if (res.status === 429) { fail('rate'); }
       else if (res.status === 503) { fail('paused'); }
       else if (res.status === 403) { fail('challenge'); }
@@ -1401,7 +1404,7 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
     if (open && !opened) {
       opened = true;
       if (!convo.length) { addMsg(STR[uiLang].greet, 'bot'); }
-      else { convo.forEach(function (m) { addMsg(m.text, m.role === 'user' ? 'user' : 'bot'); }); }
+      else { convo.forEach(function (m) { addMsg(m.text, m.role === 'user' ? 'user' : 'bot'); if (m.role === 'assistant' && m.doors) addDoors(); }); }
     }
     if (open) setTimeout(function () { input.focus(); }, 60);
   }
