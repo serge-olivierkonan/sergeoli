@@ -410,6 +410,64 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
   .btn, .svc, .step, .theme-toggle { transition: none; }
 }
     </style>
+    <style>
+/* ---------- Services footer ---------- */
+      footer.svc-foot {
+        margin-top: 52px; border-top: 1px solid var(--line); padding: 22px 0 34px;
+        display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        color: var(--muted); font-size: .86rem;
+      }
+      footer.svc-foot .f-brand { font-weight: 800; color: var(--text); }
+      footer.svc-foot .f-brand span { color: var(--accent); }
+      footer.svc-foot a { color: var(--muted); text-decoration: none; font-weight: 600; }
+      footer.svc-foot a:hover { color: var(--accent-strong); }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    
+      .asst-btn { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 9px; background: var(--accent); color: #fff; border: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .95rem; padding: 13px 20px; border-radius: 999px; box-shadow: var(--shadow-lg); }
+      .asst-btn svg { width: 20px; height: 20px; }
+      .asst-btn:hover { background: var(--accent-strong); }
+      .asst-panel { position: fixed; right: 18px; bottom: 78px; z-index: 91; width: min(368px, calc(100vw - 24px)); max-height: min(560px, calc(100vh - 110px)); display: none; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; }
+      .asst-panel.open { display: flex; }
+      .asst-head { background: var(--hero-bg); color: var(--hero-text); padding: 14px 16px; display: flex; align-items: flex-start; gap: 10px; }
+      .asst-head b { font-size: 1rem; display: block; }
+      .asst-head span.sub { font-size: .78rem; color: var(--hero-muted); line-height: 1.45; display: block; margin-top: 2px; }
+      .asst-head b.asst-name { display: inline-flex; align-items: center; gap: 8px; }
+      .asst-dot { width: 9px; height: 9px; border-radius: 50%; background: #2FBF8F; flex: none; position: relative; }
+      .asst-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(47,191,143,.55); animation: asstPulse 2s ease-out infinite; }
+      @keyframes asstPulse { 0% { transform: scale(.55); opacity: 1; } 100% { transform: scale(1.05); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .asst-dot::after { animation: none; opacity: 0; } }
+      .asst-close { margin-left: auto; background: none; border: none; color: var(--hero-text); font-size: 1.25rem; cursor: pointer; line-height: 1; padding: 2px 4px; }
+      .asst-body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; background: var(--surface-2); flex: 1; }
+      .asst-msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: .9rem; line-height: 1.55; white-space: pre-wrap; }
+      .asst-msg.bot { background: var(--surface); border: 1px solid var(--line); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; }
+      .asst-msg.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+      .asst-doors { display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-start; }
+      .asst-doors a { display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 700; text-decoration: none; padding: 9px 16px; min-height: 2.4rem; border-radius: 12px; border: 1px solid transparent; background: var(--accent); color: #fff; transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
+      .asst-doors a:hover { background: var(--accent-strong); }
+      .asst-doors a.alt { background: transparent; color: var(--accent-strong); border-color: var(--accent); }
+      .asst-doors a.alt:hover { background: transparent; border-color: var(--accent-strong); }
+      html[data-theme="dark"] .asst-doors a { color: #06130D; }
+      html[data-theme="dark"] .asst-doors a:hover { color: #06130D; }
+      html[data-theme="dark"] .asst-doors a.alt { color: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) .asst-doors a { color: #06130D; }
+        html:not([data-theme]) .asst-doors a.alt { color: var(--accent-strong); }
+      }
+      .asst-chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 10px 14px 0; background: var(--surface-2); }
+      .asst-chips button { font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 12px; }
+      .asst-chips button:hover { border-color: var(--accent); color: var(--accent-strong); }
+      .asst-foot { border-top: 1px solid var(--line); padding: 10px 12px; background: var(--surface); }
+      .asst-inputrow { display: flex; gap: 8px; }
+      .asst-inputrow input { flex: 1; font: inherit; font-size: .9rem; padding: 10px 13px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--text); min-width: 0; }
+      .asst-inputrow button { font: inherit; font-weight: 700; font-size: .9rem; background: var(--accent); color: #fff; border: none; border-radius: 999px; padding: 10px 17px; cursor: pointer; }
+      .asst-note { font-size: .72rem; color: var(--muted-2); margin-top: 8px; line-height: 1.5; }
+      .asst-clear { display: block; margin-top: 7px; background: none; border: none; padding: 0; font: inherit; font-size: .72rem; font-weight: 600; color: var(--muted-2); text-decoration: underline; cursor: pointer; }
+      .asst-clear:hover { color: var(--accent-strong); }
+      @media (max-width: 480px) { .asst-panel { right: 12px; bottom: 74px; } .asst-btn { right: 12px; bottom: 12px; } }
+    </style>
   </head>
   <body>
     <div class="wrap">
@@ -1187,5 +1245,216 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
       if (to !== cur) window.goatcounter.count({ path: 'lang-switch-to-' + to, title: 'Language switch', event: true });
     });
     </script>
-  </body>
+  <button class="asst-btn" id="asstBtn" aria-haspopup="dialog" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span id="asstBtnLabel">Questions?</span>
+</button>
+<div class="asst-panel" id="asstPanel" role="dialog" aria-label="Sergeoli AI assistant">
+  <div class="asst-head">
+    <div><b class="asst-name"><span class="asst-dot" aria-hidden="true"></span>Sergeoli AI assistant</b><span class="sub" id="asstSub"></span></div>
+    <button class="asst-close" id="asstClose" aria-label="Close">&times;</button>
+  </div>
+  <div class="asst-chips" id="asstChips"></div>
+  <div class="asst-body" id="asstBody"></div>
+  <div class="asst-foot">
+    <div class="asst-inputrow">
+      <input id="asstInput" type="text" autocomplete="off">
+      <button id="asstSend" type="button">Send</button>
+    </div>
+    <div id="asstTs"></div>
+    <p class="asst-note" id="asstNote"></p>
+  </div>
+</div>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script>
+(function () {
+  var btn = document.getElementById('asstBtn'), panel = document.getElementById('asstPanel'),
+      body = document.getElementById('asstBody'), input = document.getElementById('asstInput'),
+      sendBtn = document.getElementById('asstSend'),
+      CAL = 'https://cal.com/sergeoli/discovery-call', opened = false, busy = false;
+  var API = 'https://sergeoli.com/api/assistant', SITEKEY = '0x4AAAAAAHIAAkomNLIXi5GR';
+  var STR = {
+    en: { btn: 'Questions?', sub: "Answers only from this site's pages.",
+      send: 'Send', ph: 'Ask about services, prices, timing...',
+      note: 'Each conversation is emailed to Serge-Olivier afterwards, so nothing gets lost.',
+      clear: 'Clear chat',
+      greet: "Hello, I'm the Sergeoli AI assistant. I answer from this site's pages only: services, prices, timing. If your question goes further, I'll point you to Serge-Olivier himself. What can I help with?",
+      chips: [['Website prices', 'How much does a website cost?'], ['How long?', 'How long does a website take?'], ['I need a website', 'I need a website for my business'], ['Discount?', 'Can I get a discount?']],
+      call: 'Book a free 20-minute call', form: 'Send an enquiry',
+      sending: 'Sending...',
+      errChallenge: "The security check didn't pass. Please try again, or use one of these:",
+      errRate: 'That is a lot of messages in a short time. Please wait a moment, or use one of these:',
+      errPaused: 'The assistant is paused for today. These still reach Serge-Olivier directly:',
+      errGeneric: 'Something went wrong on my side. Please try again, or use one of these:' },
+    fr: { btn: 'Des questions ?', sub: 'Réponses tirées uniquement des pages de ce site.',
+      send: 'Envoyer', ph: 'Posez votre question : services, prix, délais...',
+      note: 'Chaque conversation est envoyée par e-mail à Serge-Olivier, rien ne se perd.',
+      clear: 'Effacer la discussion',
+      greet: "Bonjour, je suis l'assistant IA Sergeoli. Je réponds uniquement à partir des pages de ce site : services, prix, délais. Si votre question va plus loin, je vous dirigerai vers Serge-Olivier lui-même. Que puis-je faire pour vous ?",
+      chips: [['Prix des sites', 'Combien coûte un site web ?'], ['Délais ?', 'Combien de temps pour un site web ?'], ['Je veux un site', 'Je veux un site pour mon entreprise'], ['Remise ?', 'Pouvez-vous faire une remise ?']],
+      call: 'Réserver un appel gratuit (20 min)', form: 'Envoyer une demande',
+      sending: 'Envoi...',
+      errChallenge: "La vérification de sécurité n'a pas abouti. Réessayez, ou passez par l'un de ces moyens :",
+      errRate: "Beaucoup de messages en peu de temps. Patientez un instant, ou passez par l'un de ces moyens :",
+      errPaused: "L'assistant est en pause pour aujourd'hui. Ces moyens joignent Serge-Olivier directement :",
+      errGeneric: "Un souci de mon côté. Réessayez, ou passez par l'un de ces moyens :" }
+  };
+  var uiLang = (document.documentElement.lang || 'en').indexOf('fr') === 0 ? 'fr' : 'en';
+  var convo = [];
+  try { convo = JSON.parse(sessionStorage.getItem('sergeoli-asst') || '[]'); } catch (e) { convo = []; }
+  if (!Array.isArray(convo)) convo = [];
+  function saveConvo() { try { sessionStorage.setItem('sergeoli-asst', JSON.stringify(convo.slice(-12))); } catch (e) {} }
+  function setLang(l) {
+    uiLang = l; var S = STR[l];
+    document.getElementById('asstBtnLabel').textContent = S.btn;
+    document.getElementById('asstSub').textContent = S.sub;
+    sendBtn.textContent = S.send;
+    document.getElementById('asstNote').textContent = S.note;
+    var cb = document.getElementById('asstClear'); if (cb) cb.textContent = S.clear;
+    input.placeholder = S.ph;
+    var chips = document.getElementById('asstChips'); chips.innerHTML = '';
+    S.chips.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button';
+      b.textContent = c[0]; b.setAttribute('data-q', c[1]); chips.appendChild(b);
+    });
+  }
+  function scrollDown() { body.scrollTop = body.scrollHeight; }
+  function addMsg(text, who) {
+    var d = document.createElement('div'); d.className = 'asst-msg ' + who;
+    if (who === 'bot' && text.indexOf('http') !== -1) {
+      var parts = text.split(/(https?:\/\/[^\s)]+)/g);
+      parts.forEach(function (p) {
+        if (/^https?:\/\//.test(p)) {
+          var a = document.createElement('a'); a.href = p; a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = p.replace('https://', '').replace(/\/$/, ''); d.appendChild(a);
+        } else { d.appendChild(document.createTextNode(p)); }
+      });
+    } else { d.textContent = text; }
+    body.appendChild(d); scrollDown();
+  }
+  function addDoors() {
+    var S = STR[uiLang];
+    var wrap = document.createElement('div'); wrap.className = 'asst-doors';
+    var a = document.createElement('a'); a.href = CAL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = S.call;
+    var b = document.createElement('a'); b.href = 'https://sergeoli.com/services/#enquiry'; b.className = 'alt'; b.textContent = S.form;
+    wrap.appendChild(a); wrap.appendChild(b); body.appendChild(wrap); scrollDown();
+  }
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  var STRONG_FR = ['combien', 'bonjour', 'bonsoir', 'merci', 'je veux', "j'ai", 'je cherche', 'je voudrais', 'remise', 'delai', 'coute', 'francais', 'rendez-vous', "s'il vous plait", 'quel est', 'mon entreprise', 'paiement', 'besoin'];
+  var STRONG_EN = ['how much', 'how long', 'i need', 'i want', 'please', 'thank', 'what is', 'do you', 'can i', 'my business', 'discount', 'hello', 'looking for'];
+  function detect(s) {
+    var f = STRONG_FR.some(function (w) { return s.indexOf(w) !== -1; });
+    var e = STRONG_EN.some(function (w) { return s.indexOf(w) !== -1; });
+    if (f && !e) return 'fr'; if (e && !f) return 'en'; return null;
+  }
+  // --- Turnstile (invisible unless a challenge is needed) ---
+  // The widget runs once on render and stores its token. Each send uses the
+  // stored token (tokens are single-use), then the widget is reset so the
+  // next token is generated in the background. Never reset before a send:
+  // that would destroy a solved token.
+  var tsId = null, tsReady = false, storedToken = null, storedAt = 0,
+      waitResolve = null, waitReject = null;
+  function onToken(token) {
+    if (waitResolve) { var f = waitResolve; waitResolve = null; waitReject = null; f(token); }
+    else { storedToken = token; storedAt = Date.now(); }
+  }
+  function onFail() {
+    storedToken = null;
+    if (waitReject) { var f = waitReject; waitResolve = null; waitReject = null; f(new Error('ts')); }
+  }
+  function initTs() {
+    if (!window.turnstile) { setTimeout(initTs, 300); return; }
+    tsId = window.turnstile.render('#asstTs', {
+      sitekey: SITEKEY, appearance: 'interaction-only',
+      callback: onToken,
+      'error-callback': function () { onFail(); return true; },
+      'expired-callback': function () { storedToken = null; }
+    });
+    tsReady = true;
+  }
+  function refreshTs() {
+    if (tsReady && !waitResolve) { try { window.turnstile.reset(tsId); } catch (e) {} }
+  }
+  function getToken() {
+    if (storedToken && (Date.now() - storedAt) < 240000) {
+      var t = storedToken; storedToken = null; return Promise.resolve(t);
+    }
+    storedToken = null;
+    return new Promise(function (resolve, reject) {
+      if (!tsReady) { reject(new Error('ts')); return; }
+      var done = false;
+      waitResolve = function (t) { if (!done) { done = true; resolve(t); } };
+      waitReject = function (e) { if (!done) { done = true; reject(e); } };
+      setTimeout(function () {
+        if (!done) { done = true; waitResolve = null; waitReject = null; reject(new Error('ts')); }
+      }, 30000);
+    });
+  }
+  function fail(kind) {
+    var S = STR[uiLang];
+    addMsg(kind === 'rate' ? S.errRate : kind === 'paused' ? S.errPaused : kind === 'challenge' ? S.errChallenge : S.errGeneric, 'bot');
+    addDoors();
+  }
+  function send(text) {
+    var v = (text || input.value || '').trim(); if (!v || busy) return;
+    busy = true; sendBtn.disabled = true; var oldLabel = sendBtn.textContent; sendBtn.textContent = STR[uiLang].sending;
+    addMsg(v, 'user'); input.value = '';
+    var det = detect(norm(v));
+    if (det && det !== uiLang) setLang(det);
+    convo.push({ role: 'user', text: v }); saveConvo();
+    getToken().then(function (token) {
+      return fetch(API, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: token, messages: convo })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (data) { return { status: r.status, data: data }; });
+      });
+    }).then(function (res) {
+      if (res.status === 200 && res.data.reply) {
+        var doors = res.data.reply.indexOf('[[doors]]') !== -1;
+        var clean = res.data.reply.replace(/\[\[doors\]\]/g, '').replace(/\*\*/g, '').replace(/\s+$/, '');
+        convo.push({ role: 'assistant', text: clean, doors: doors }); saveConvo();
+        addMsg(clean, 'bot');
+        if (doors) addDoors();
+      } else if (res.status === 429) { fail('rate'); }
+      else if (res.status === 503) { fail('paused'); }
+      else if (res.status === 403) { fail('challenge'); }
+      else { fail('generic'); }
+    }).catch(function () { fail('challenge'); }).finally(function () {
+      busy = false; sendBtn.disabled = false; sendBtn.textContent = STR[uiLang].send;
+      refreshTs();
+    });
+  }
+  function toggle(open) {
+    panel.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && !opened) {
+      opened = true;
+      if (!convo.length) { addMsg(STR[uiLang].greet, 'bot'); }
+      else { convo.forEach(function (m) { addMsg(m.text, m.role === 'user' ? 'user' : 'bot'); if (m.role === 'assistant' && m.doors) addDoors(); }); }
+    }
+    if (open) setTimeout(function () { input.focus(); }, 60);
+  }
+  setLang(uiLang);
+  var foot = document.querySelector('.asst-foot');
+  var clearBtn = document.createElement('button');
+  clearBtn.type = 'button'; clearBtn.id = 'asstClear'; clearBtn.className = 'asst-clear';
+  clearBtn.textContent = STR[uiLang].clear;
+  clearBtn.addEventListener('click', function () {
+    convo = []; saveConvo(); body.innerHTML = ''; opened = true;
+    addMsg(STR[uiLang].greet, 'bot');
+  });
+  if (foot) foot.appendChild(clearBtn);
+  initTs();
+  btn.addEventListener('click', function () { toggle(!panel.classList.contains('open')); });
+  document.getElementById('asstClose').addEventListener('click', function () { toggle(false); });
+  sendBtn.addEventListener('click', function () { send(); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
+  document.getElementById('asstChips').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-q]'); if (b) send(b.getAttribute('data-q'));
+  });
+})();
+</script>
+</body>
 </html>
