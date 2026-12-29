@@ -545,5 +545,14 @@
       })();
     </script>
     <script data-goatcounter="https://sergeoli.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script>
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.lang-switch a[href]');
+      if (!a || !window.goatcounter || !window.goatcounter.count) return;
+      var cur = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+      var to = (a.getAttribute('href') || '').indexOf('/fr') === 0 ? 'fr' : 'en';
+      if (to !== cur) window.goatcounter.count({ path: 'lang-switch-to-' + to, title: 'Language switch', event: true });
+    });
+    </script>
   </body>
 </html>
