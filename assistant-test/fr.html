@@ -354,6 +354,8 @@
       .asst-inputrow input { flex: 1; font: inherit; font-size: .9rem; padding: 10px 13px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--text); min-width: 0; }
       .asst-inputrow button { font: inherit; font-weight: 700; font-size: .9rem; background: var(--accent); color: #fff; border: none; border-radius: 999px; padding: 10px 17px; cursor: pointer; }
       .asst-note { font-size: .72rem; color: var(--muted-2); margin-top: 8px; line-height: 1.5; }
+      .asst-clear { display: block; margin-top: 7px; background: none; border: none; padding: 0; font: inherit; font-size: .72rem; font-weight: 600; color: var(--muted-2); text-decoration: underline; cursor: pointer; }
+      .asst-clear:hover { color: var(--accent-strong); }
       @media (max-width: 480px) { .asst-panel { right: 12px; bottom: 74px; } .asst-btn { right: 12px; bottom: 12px; } }
     </style>
     <style id="enquiry-layer">
@@ -1262,6 +1264,7 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
     en: { btn: 'Questions?', sub: "Answers only from this site's pages.",
       send: 'Send', ph: 'Ask about services, prices, timing...',
       note: 'Each conversation is emailed to Serge-Olivier afterwards, so nothing gets lost.',
+      clear: 'Clear chat',
       greet: "Hello, I'm the Sergeoli AI assistant. I answer from this site's pages only: services, prices, timing. If your question goes further, I'll point you to Serge-Olivier himself. What can I help with?",
       chips: [['Website prices', 'How much does a website cost?'], ['How long?', 'How long does a website take?'], ['I need a website', 'I need a website for my business'], ['Discount?', 'Can I get a discount?']],
       call: 'Book a free 20-minute call', form: 'Send an enquiry',
@@ -1273,6 +1276,7 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
     fr: { btn: 'Des questions ?', sub: 'Réponses tirées uniquement des pages de ce site.',
       send: 'Envoyer', ph: 'Posez votre question : services, prix, délais...',
       note: 'Chaque conversation est envoyée par e-mail à Serge-Olivier, rien ne se perd.',
+      clear: 'Effacer la discussion',
       greet: "Bonjour, je suis l'assistant IA Sergeoli. Je réponds uniquement à partir des pages de ce site : services, prix, délais. Si votre question va plus loin, je vous dirigerai vers Serge-Olivier lui-même. Que puis-je faire pour vous ?",
       chips: [['Prix des sites', 'Combien coûte un site web ?'], ['Délais ?', 'Combien de temps pour un site web ?'], ['Je veux un site', 'Je veux un site pour mon entreprise'], ['Remise ?', 'Pouvez-vous faire une remise ?']],
       call: 'Réserver un appel gratuit (20 min)', form: 'Envoyer une demande',
@@ -1293,6 +1297,7 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
     document.getElementById('asstSub').textContent = S.sub;
     sendBtn.textContent = S.send;
     document.getElementById('asstNote').textContent = S.note;
+    var cb = document.getElementById('asstClear'); if (cb) cb.textContent = S.clear;
     input.placeholder = S.ph;
     var chips = document.getElementById('asstChips'); chips.innerHTML = '';
     S.chips.forEach(function (c) {
@@ -1394,7 +1399,7 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
     }).then(function (res) {
       if (res.status === 200 && res.data.reply) {
         var doors = res.data.reply.indexOf('[[doors]]') !== -1;
-        var clean = res.data.reply.replace(/\[\[doors\]\]/g, '').replace(/\s+$/, '');
+        var clean = res.data.reply.replace(/\[\[doors\]\]/g, '').replace(/\*\*/g, '').replace(/\s+$/, '');
         convo.push({ role: 'assistant', text: clean, doors: doors }); saveConvo();
         addMsg(clean, 'bot');
         if (doors) addDoors();
@@ -1418,6 +1423,15 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
     if (open) setTimeout(function () { input.focus(); }, 60);
   }
   setLang(uiLang);
+  var foot = document.querySelector('.asst-foot');
+  var clearBtn = document.createElement('button');
+  clearBtn.type = 'button'; clearBtn.id = 'asstClear'; clearBtn.className = 'asst-clear';
+  clearBtn.textContent = STR[uiLang].clear;
+  clearBtn.addEventListener('click', function () {
+    convo = []; saveConvo(); body.innerHTML = ''; opened = true;
+    addMsg(STR[uiLang].greet, 'bot');
+  });
+  if (foot) foot.appendChild(clearBtn);
   initTs();
   btn.addEventListener('click', function () { toggle(!panel.classList.contains('open')); });
   document.getElementById('asstClose').addEventListener('click', function () { toggle(false); });
