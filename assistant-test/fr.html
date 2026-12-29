@@ -1293,7 +1293,16 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
   }
   function scrollDown() { body.scrollTop = body.scrollHeight; }
   function addMsg(text, who) {
-    var d = document.createElement('div'); d.className = 'asst-msg ' + who; d.textContent = text;
+    var d = document.createElement('div'); d.className = 'asst-msg ' + who;
+    if (who === 'bot' && text.indexOf('http') !== -1) {
+      var parts = text.split(/(https?:\/\/[^\s)]+)/g);
+      parts.forEach(function (p) {
+        if (/^https?:\/\//.test(p)) {
+          var a = document.createElement('a'); a.href = p; a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = p.replace('https://', '').replace(/\/$/, ''); d.appendChild(a);
+        } else { d.appendChild(document.createTextNode(p)); }
+      });
+    } else { d.textContent = text; }
     body.appendChild(d); scrollDown();
   }
   function addDoors() {
