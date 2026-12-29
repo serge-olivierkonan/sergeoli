@@ -1312,25 +1312,46 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
     if (f && !e) return 'fr'; if (e && !f) return 'en'; return null;
   }
   // --- Turnstile (invisible unless a challenge is needed) ---
-  var tsId = null, tsReady = false, pendingToken = null, pendingFail = null;
+  // The widget runs once on render and stores its token. Each send uses the
+  // stored token (tokens are single-use), then the widget is reset so the
+  // next token is generated in the background. Never reset before a send:
+  // that would destroy a solved token.
+  var tsId = null, tsReady = false, storedToken = null, storedAt = 0,
+      waitResolve = null, waitReject = null;
+  function onToken(token) {
+    if (waitResolve) { var f = waitResolve; waitResolve = null; waitReject = null; f(token); }
+    else { storedToken = token; storedAt = Date.now(); }
+  }
+  function onFail() {
+    storedToken = null;
+    if (waitReject) { var f = waitReject; waitResolve = null; waitReject = null; f(new Error('ts')); }
+  }
   function initTs() {
     if (!window.turnstile) { setTimeout(initTs, 300); return; }
     tsId = window.turnstile.render('#asstTs', {
       sitekey: SITEKEY, appearance: 'interaction-only',
-      callback: function (token) { if (pendingToken) { var f = pendingToken; pendingToken = null; pendingFail = null; f(token); } },
-      'error-callback': function () { if (pendingFail) { var f = pendingFail; pendingToken = null; pendingFail = null; f(); } return true; },
-      'expired-callback': function () { if (pendingFail) { var f = pendingFail; pendingToken = null; pendingFail = null; f(); } }
+      callback: onToken,
+      'error-callback': function () { onFail(); return true; },
+      'expired-callback': function () { storedToken = null; }
     });
     tsReady = true;
   }
+  function refreshTs() {
+    if (tsReady && !waitResolve) { try { window.turnstile.reset(tsId); } catch (e) {} }
+  }
   function getToken() {
+    if (storedToken && (Date.now() - storedAt) < 240000) {
+      var t = storedToken; storedToken = null; return Promise.resolve(t);
+    }
+    storedToken = null;
     return new Promise(function (resolve, reject) {
       if (!tsReady) { reject(new Error('ts')); return; }
       var done = false;
-      pendingToken = function (t) { if (!done) { done = true; resolve(t); } };
-      pendingFail = function () { if (!done) { done = true; reject(new Error('ts')); } };
-      try { window.turnstile.reset(tsId); window.turnstile.execute(tsId); } catch (e) { pendingFail(); }
-      setTimeout(function () { if (!done) { done = true; pendingToken = null; pendingFail = null; reject(new Error('ts')); } }, 30000);
+      waitResolve = function (t) { if (!done) { done = true; resolve(t); } };
+      waitReject = function (e) { if (!done) { done = true; reject(e); } };
+      setTimeout(function () {
+        if (!done) { done = true; waitResolve = null; waitReject = null; reject(new Error('ts')); }
+      }, 30000);
     });
   }
   function fail(kind) {
@@ -1362,6 +1383,7 @@ html[data-theme="dark"] .form-error a { color: #F5C6C2; }
       else { fail('generic'); }
     }).catch(function () { fail('challenge'); }).finally(function () {
       busy = false; sendBtn.disabled = false; sendBtn.textContent = STR[uiLang].send;
+      refreshTs();
     });
   }
   function toggle(open) {
