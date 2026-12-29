@@ -334,9 +334,18 @@
       .asst-msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: .9rem; line-height: 1.55; white-space: pre-wrap; }
       .asst-msg.bot { background: var(--surface); border: 1px solid var(--line); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; }
       .asst-msg.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-      .asst-doors { display: flex; flex-wrap: wrap; gap: 7px; align-self: flex-start; }
-      .asst-doors a { font-size: .83rem; font-weight: 700; text-decoration: none; padding: 8px 13px; border-radius: 999px; background: var(--accent); color: #fff; }
-      .asst-doors a.alt { background: var(--surface); color: var(--accent-strong); border: 1px solid var(--accent); }
+      .asst-doors { display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-start; }
+      .asst-doors a { display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 700; text-decoration: none; padding: 9px 16px; min-height: 2.4rem; border-radius: 12px; border: 1px solid transparent; background: var(--accent); color: #fff; transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
+      .asst-doors a:hover { background: var(--accent-strong); }
+      .asst-doors a.alt { background: transparent; color: var(--accent-strong); border-color: var(--accent); }
+      .asst-doors a.alt:hover { background: transparent; border-color: var(--accent-strong); }
+      html[data-theme="dark"] .asst-doors a { color: #06130D; }
+      html[data-theme="dark"] .asst-doors a:hover { color: #06130D; }
+      html[data-theme="dark"] .asst-doors a.alt { color: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) .asst-doors a { color: #06130D; }
+        html:not([data-theme]) .asst-doors a.alt { color: var(--accent-strong); }
+      }
       .asst-chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 10px 14px 0; background: var(--surface-2); }
       .asst-chips button { font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 12px; }
       .asst-chips button:hover { border-color: var(--accent); color: var(--accent-strong); }
