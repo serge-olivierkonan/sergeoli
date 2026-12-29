@@ -28,6 +28,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('sergeoli-theme');
+          if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
     <style>
       :root {
         --radius: 18px;
@@ -338,6 +346,13 @@
       .follow-soon .soon {
         margin-left: auto; font-size: .74rem; font-weight: 800; letter-spacing: .06em;
         text-transform: uppercase; color: var(--accent-2);
+      }
+
+      /* ---------- Follow cards: wrapping row on wide screens ---------- */
+      @media (min-width: 721px) {
+        .follow-list { display: flex; flex-wrap: wrap; }
+        .follow-list li { flex: 1 1 300px; display: flex; }
+        .follow-link, .follow-soon { flex: 1; }
       }
 
       /* ---------- Services teaser ---------- */
@@ -668,6 +683,7 @@
         }
         btn.addEventListener('click', function () {
           root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+          try { localStorage.setItem('sergeoli-theme', root.getAttribute('data-theme')); } catch (e) {}
           syncLabel();
         });
       })();
