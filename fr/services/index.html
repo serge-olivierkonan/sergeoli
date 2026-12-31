@@ -1419,7 +1419,7 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
       if (frag.length >= 2) {
         var joined = frag.join('');
         var d = (joined.match(/\d/g) || []).length;
-        if (d >= 7 && /[A-Za-z]/.test(joined)) found = frag.join(' ');
+        if ((d >= 6 || (d >= 5 && frag.length >= 3)) && /[A-Za-z]/.test(joined)) found = frag.join(' ');
       }
       frag = [];
       return found;
@@ -1427,8 +1427,8 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
     for (i = 0; i < toks.length; i++) {
       tok = toks[i];
       var dc = (tok.match(/\d/g) || []).length;
-      var isFrag = !/^(x|ext)\d+$/i.test(tok) && (/^[+\d][\dA-Za-z.\-]*$/.test(tok) ? dc >= 1
-        : (/^[A-Za-z][\dA-Za-z.\-]*$/.test(tok) && dc >= 2));
+      var isFrag = !/^(x|ext)\d+$/i.test(tok) && (/^[+\d][\dA-Za-z./\-]*$/.test(tok) ? dc >= 1
+        : (/^[A-Za-z][\dA-Za-z./\-]*$/.test(tok) && dc >= 2));
       if (isFrag) { frag.push(tok); continue; }
       var ff = flushFrag();
       if (ff) return ff;
@@ -1439,10 +1439,10 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
     // +22508981Z3041, 202-555-01Z3, 555-01Z3.
     for (i = 0; i < toks.length; i++) {
       tok = toks[i];
-      if (!/^[+\d][\dA-Za-z.\-]*$/.test(tok)) continue;
+      if (!/^[+\d][\dA-Za-z./\-]*$/.test(tok)) continue;
       var digits = (tok.match(/\d/g) || []).length;
       var letters = (tok.match(/[A-Za-z]/g) || []).length;
-      if (letters >= 1 && (digits >= 7 || (digits >= 6 && /[-.]/.test(tok)))) return tok;
+      if (letters >= 1 && (digits >= 7 || (digits >= 6 && /[-./]/.test(tok)))) return tok;
     }
     return null;
   }
