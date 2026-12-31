@@ -256,6 +256,14 @@
         font-size: .86rem; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; line-height: 1.55;
       }
       .svc-foot svg { width: 16px; height: 16px; flex: none; margin-top: 3px; color: var(--accent); }
+      .svc .incl { margin-top: 14px; }
+      .svc .incl-title { font-weight: 700; font-size: .9rem; margin: 0 0 6px; color: var(--text); }
+      .svc .incl ul { margin: 0; padding: 0; list-style: none; }
+      .svc .incl li { position: relative; padding-left: 20px; font-size: .88rem; color: var(--muted); line-height: 1.55; margin-top: 4px; }
+      .svc .incl li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+      .svc .addon { margin-top: 14px; padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: .88rem; line-height: 1.6; color: var(--muted); }
+      .svc .addon b { color: var(--text); }
+
       .svc .btn-book { margin-top: 18px; align-self: flex-start; }
 
       /* ---------- Steps ---------- */
@@ -556,11 +564,20 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
             </div>
             <h3>Création et refonte de sites web</h3>
             <p class="desc">Un site rapide et soigné, qui donne à votre entreprise l'image qu'elle mérite — rédigé correctement dans la langue de vos clients, pensé pour le téléphone, et simple à faire évoluer.</p>
+            <div class="incl">
+              <p class="incl-title">Inclus dans chaque site :</p>
+              <ul>
+                <li>Aucun cookie, aucune bannière de consentement : vos visiteurs ne sont jamais suivis, et votre site reste rapide.</li>
+                <li>Des statistiques simples à lire : qui est venu, quelles pages, d'où, grâce à un outil de mesure d'audience qui respecte la vie privée.</li>
+                <li>Mode clair et sombre, en français, en anglais ou les deux, comme ce site.</li>
+              </ul>
+            </div>
             <div class="price-box">
               <div class="price-row"><span class="market">Diaspora</span><span class="val"><b>à partir de 950 $</b><span>Entretien optionnel 95 $/mois — hébergement, mises à jour, petites modifications</span></span></div>
               <div class="price-row"><span class="market">Abidjan</span><span class="val"><b>à partir de 300 000 FCFA</b> (≈ 457 €)<span>Entretien 25 000 FCFA/mois (≈ 38 €)</span></span></div>
             </div>
             <div class="svc-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Prix fixe, deux séries de corrections, mise en ligne en deux semaines environ.</span></div>
+            <div class="addon"><b>En option : votre propre assistant IA.</b> Un assistant de discussion formé sur votre entreprise répond aux questions de vos visiteurs jour et nuit, en français et en anglais, et vous transmet les vraies demandes. Ce site en utilise un : essayez-le. Installation en option : 100 000 FCFA (Abidjan) / 290 € (diaspora) ; puis 20 000 FCFA / 49 € par mois, mises à jour de ses réponses comprises (jusqu'à environ 500 conversations par mois).</div>
           </article>
 
           <article class="svc">
@@ -955,13 +972,13 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
             </div>
 
             <p class="consent">Je répondrai à l'adresse e-mail que vous avez indiquée. Vos réponses servent uniquement à préparer votre devis. (<a href="/fr/privacy/">Confidentialité</a>)</p>
-            <p class="form-error" id="formError" hidden>Un problème est survenu et votre demande n'a pas été envoyée. Merci de réessayer, ou écrivez à <a href="mailto:hello@serge-olivierkonan.com">hello@serge-olivierkonan.com</a>.</p>
+            <p class="form-error" id="formError" hidden>Un problème est survenu et votre demande n'a pas été envoyée. Merci de réessayer, ou écrivez à <a href="/cdn-cgi/l/email-protection#254d4049494a655640574240084a494c534c40574e4a4b444b0b464a48"><span class="__cf_email__" data-cfemail="3b535e5757547b485e495c5e165457524d525e495054555a5515585456">[email&#160;protected]</span></a>.</p>
             <button class="btn btn-primary" type="submit" id="enquirySubmit">Envoyer une demande professionnelle</button>
           </form>
           <div class="enquiry-success" id="enquirySuccess" hidden>
             <p id="successText">Merci — votre demande est bien partie. Je réponds sous deux jours ouvrés.</p>
           </div>
-          <p class="enquiry-fallback">Vous préférez l'e-mail ? Écrivez à <a href="mailto:hello@serge-olivierkonan.com">hello@serge-olivierkonan.com</a></p>
+          <p class="enquiry-fallback">Vous préférez l'e-mail ? Écrivez à <a href="/cdn-cgi/l/email-protection#761e131a1a193605130411135b191a1f001f13041d191817185815191b"><span class="__cf_email__" data-cfemail="dcb4b9b0b0b39cafb9aebbb9f1b3b0b5aab5b9aeb7b3b2bdb2f2bfb3b1">[email&#160;protected]</span></a></p>
         </div>
       </section>
 
@@ -994,13 +1011,13 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
               <button class="btn btn-primary" type="submit" id="wl-btn">Rejoindre la liste</button>
             </div>
             <label class="wl-consent"><input type="checkbox" id="wl-consent" /> <span>Me prévenir par e-mail lors d'un lancement. Un e-mail par mois maximum, aucun spam.</span></label>
-            <p class="wl-err" id="wl-err" hidden>Un problème est survenu. Réessayez, ou écrivez à hello@serge-olivierkonan.com.</p>
+            <p class="wl-err" id="wl-err" hidden>Un problème est survenu. Réessayez, ou écrivez à <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6d05080101022d1e081f0a08400201041b04081f0602030c03430e0200">[email&#160;protected]</a>.</p>
             <p class="wl-small">Aucun spam. Désinscription à tout moment.</p>
           </form>
           <div class="wl-ok" id="wl-ok" hidden>Vous êtes sur la liste. Surveillez votre boîte mail pour l'e-mail de confirmation.</div>
         </div>
       </section>
-      <script>
+      <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
       (function () {
         var form = document.getElementById('wl-form');
         var btn = document.getElementById('wl-btn');
@@ -1040,12 +1057,12 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
       <footer class="svc-foot">
         <span class="f-brand">serge<span>oli</span>.com</span>
         <span>© 2026 Serge-Olivier Konan</span>
-        <span><a href="mailto:hello@serge-olivierkonan.com">hello@serge-olivierkonan.com</a> · <a href="/fr/privacy/">Confidentialité</a> · <a href="/fr/feedback/">Votre avis</a></span>
+        <span><a href="/cdn-cgi/l/email-protection#177f727b7b785764726570723a787b7e617e72657c787976793974787a"><span class="__cf_email__" data-cfemail="b4dcd1d8d8dbf4c7d1c6d3d199dbd8ddc2ddd1c6dfdbdad5da9ad7dbd9">[email&#160;protected]</span></a> · <a href="/fr/privacy/">Confidentialité</a> · <a href="/fr/feedback/">Votre avis</a></span>
       </footer>
 
     </div>
 
-    <script>
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
       (function () {
         var root = document.documentElement;
         var btn = document.getElementById('themeToggle');

@@ -256,6 +256,14 @@
         font-size: .86rem; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; line-height: 1.55;
       }
       .svc-foot svg { width: 16px; height: 16px; flex: none; margin-top: 3px; color: var(--accent); }
+      .svc .incl { margin-top: 14px; }
+      .svc .incl-title { font-weight: 700; font-size: .9rem; margin: 0 0 6px; color: var(--text); }
+      .svc .incl ul { margin: 0; padding: 0; list-style: none; }
+      .svc .incl li { position: relative; padding-left: 20px; font-size: .88rem; color: var(--muted); line-height: 1.55; margin-top: 4px; }
+      .svc .incl li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+      .svc .addon { margin-top: 14px; padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: .88rem; line-height: 1.6; color: var(--muted); }
+      .svc .addon b { color: var(--text); }
+
       .svc .btn-book { margin-top: 18px; align-self: flex-start; }
 
       /* ---------- Steps ---------- */
@@ -556,11 +564,20 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
             </div>
             <h3>Website design &amp; redesign</h3>
             <p class="desc">A fast, clean site that makes your business look as serious as it is — written properly in your clients' language, built to load quickly on a phone, and easy to update.</p>
+            <div class="incl">
+              <p class="incl-title">Included with every website:</p>
+              <ul>
+                <li>No cookies, no cookie banner: your visitors are never tracked, and your site stays fast.</li>
+                <li>Simple statistics you can actually read: who visited, which pages, where they came from, measured with a privacy-friendly analytics tool.</li>
+                <li>Light and dark mode, in French, English or both, like this site.</li>
+              </ul>
+            </div>
             <div class="price-box">
               <div class="price-row"><span class="market">Diaspora</span><span class="val"><b>from $950</b><span>+ optional care plan $95/month — hosting, updates, small edits</span></span></div>
               <div class="price-row"><span class="market">Abidjan</span><span class="val"><b>from 300,000 FCFA</b> (≈ €457)<span>Care plan 25,000 FCFA/month (≈ €38)</span></span></div>
             </div>
             <div class="svc-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Fixed price, two revision rounds, typically live in about two weeks.</span></div>
+            <div class="addon"><b>Add-on: your own AI assistant.</b> A chat assistant trained on your business answers visitors' questions day and night, in French and English, and passes real enquiries on to you. This site runs one: try it. Add-on setup: €290 (Diaspora) / 100,000 FCFA (Abidjan); then €49 / 20,000 FCFA a month, keeping its answers up to date included (up to about 500 conversations a month).</div>
           </article>
 
           <article class="svc">
@@ -955,13 +972,13 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
             </div>
 
             <p class="consent">I’ll reply to the email address you gave. Your answers are used only to prepare your quote. (<a href="/privacy/">Privacy</a>)</p>
-            <p class="form-error" id="formError" hidden>Something went wrong and your enquiry wasn’t sent. Please try again, or write to <a href="mailto:hello@serge-olivierkonan.com">hello@serge-olivierkonan.com</a>.</p>
+            <p class="form-error" id="formError" hidden>Something went wrong and your enquiry wasn’t sent. Please try again, or write to <a href="/cdn-cgi/l/email-protection#bdd5d8d1d1d2fdced8cfdad890d2d1d4cbd4d8cfd6d2d3dcd393ded2d0"><span class="__cf_email__" data-cfemail="c2aaa7aeaead82b1a7b0a5a7efadaeabb4aba7b0a9adaca3aceca1adaf">[email&#160;protected]</span></a>.</p>
             <button class="btn btn-primary" type="submit" id="enquirySubmit">Send a business enquiry</button>
           </form>
           <div class="enquiry-success" id="enquirySuccess" hidden>
             <p id="successText">Thank you — your enquiry is on its way. I reply within two working days.</p>
           </div>
-          <p class="enquiry-fallback">Prefer email? Write to <a href="mailto:hello@serge-olivierkonan.com">hello@serge-olivierkonan.com</a></p>
+          <p class="enquiry-fallback">Prefer email? Write to <a href="/cdn-cgi/l/email-protection#076f626b6b684774627560622a686b6e716e62756c686966692964686a"><span class="__cf_email__" data-cfemail="d3bbb6bfbfbc93a0b6a1b4b6febcbfbaa5bab6a1b8bcbdb2bdfdb0bcbe">[email&#160;protected]</span></a></p>
         </div>
       </section>
 
@@ -994,13 +1011,13 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
               <button class="btn btn-primary" type="submit" id="wl-btn">Join the list</button>
             </div>
             <label class="wl-consent"><input type="checkbox" id="wl-consent" /> <span>Email me when something launches. One email a month at most, no spam.</span></label>
-            <p class="wl-err" id="wl-err" hidden>Something went wrong. Please try again, or email hello@serge-olivierkonan.com.</p>
+            <p class="wl-err" id="wl-err" hidden>Something went wrong. Please try again, or email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2d45484141426d5e485f4a48004241445b44485f4642434c43034e4240">[email&#160;protected]</a>.</p>
             <p class="wl-small">No spam. Unsubscribe anytime.</p>
           </form>
           <div class="wl-ok" id="wl-ok" hidden>You're on the list. Watch your inbox for a confirmation email.</div>
         </div>
       </section>
-      <script>
+      <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
       (function () {
         var form = document.getElementById('wl-form');
         var btn = document.getElementById('wl-btn');
@@ -1040,12 +1057,12 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
       <footer class="svc-foot">
         <span class="f-brand">serge<span>oli</span>.com</span>
         <span>© 2026 Serge-Olivier Konan</span>
-        <span><a href="mailto:hello@serge-olivierkonan.com">hello@serge-olivierkonan.com</a> · <a href="/privacy/">Privacy</a> · <a href="/feedback/">Feedback</a></span>
+        <span><a href="/cdn-cgi/l/email-protection#650d0009090a251600170200480a090c130c00170e0a0b040b4b060a08"><span class="__cf_email__" data-cfemail="d3bbb6bfbfbc93a0b6a1b4b6febcbfbaa5bab6a1b8bcbdb2bdfdb0bcbe">[email&#160;protected]</span></a> · <a href="/privacy/">Privacy</a> · <a href="/feedback/">Feedback</a></span>
       </footer>
 
     </div>
 
-    <script>
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
       (function () {
         var root = document.documentElement;
         var btn = document.getElementById('themeToggle');
