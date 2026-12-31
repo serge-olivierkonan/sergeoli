@@ -1288,32 +1288,110 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
     </script>
 <script>
 (function () {
-  // "Did you mean" for well-formed but mistyped email domains (gnail.com,
-  // gmail.cox, gmail.comm...). The format check cannot catch those, and a
-  // wrong address silently breaks the reply path. Suggestion only, one tap
-  // to accept, never blocks, never auto-corrects.
-  var TYPO = {
-    'gnail.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmial.com': 'gmail.com',
-    'gmaill.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cox': 'gmail.com',
-    'gmail.comm': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.co': 'gmail.com',
-    'gmail.om': 'gmail.com', 'gmail.com.fr': 'gmail.com', 'gmail.fr': 'gmail.com',
-    'yahho.com': 'yahoo.com', 'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com',
-    'hotmal.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'hotnail.com': 'hotmail.com',
-    'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com', 'outllok.com': 'outlook.com',
-    'icoud.com': 'icloud.com', 'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com',
-    'ornge.fr': 'orange.fr', 'orangee.fr': 'orange.fr', 'freee.fr': 'free.fr'
-  };
+  // "Did you mean" for well-formed but mistyped email domains. The format
+  // check cannot catch those, and a wrong address silently breaks the reply
+  // path. Suggestion only, one tap to accept, never blocks, never
+  // auto-corrects.
+  // v2 (31 Dec 2026): provider table instead of a flat typo list. Each
+  // provider's real mail domains (MX-verified 31 Dec 2026) are valid and stay
+  // silent. A one-edit typo in the provider name is corrected while keeping
+  // the ending the visitor typed (gnail.fr -> gmail.fr, gnail.com ->
+  // gmail.com); a mistyped ending on a correct provider name falls back to
+  // that provider's matching or main domain (gmail.cox -> gmail.com).
+  var PROVIDERS = [
+    { names: ['gmail', 'googlemail'], domains: ['gmail.com', 'gmail.fr', 'googlemail.com'], main: 'gmail.com' },
+    { names: ['yahoo', 'ymail'], domains: ['yahoo.com', 'yahoo.fr', 'yahoo.co.uk', 'ymail.com'], main: 'yahoo.com' },
+    { names: ['hotmail'], domains: ['hotmail.com', 'hotmail.fr', 'hotmail.co.uk'], main: 'hotmail.com' },
+    { names: ['outlook'], domains: ['outlook.com', 'outlook.fr'], main: 'outlook.com' },
+    { names: ['live'], domains: ['live.com', 'live.fr'], main: 'live.com' },
+    { names: ['msn'], domains: ['msn.com'], main: 'msn.com' },
+    { names: ['orange', 'wanadoo'], domains: ['orange.fr', 'wanadoo.fr'], main: 'orange.fr' },
+    { names: ['free'], domains: ['free.fr'], main: 'free.fr' },
+    { names: ['sfr', 'neuf'], domains: ['sfr.fr', 'neuf.fr'], main: 'sfr.fr' },
+    { names: ['laposte'], domains: ['laposte.net'], main: 'laposte.net' },
+    { names: ['icloud', 'me', 'mac'], domains: ['icloud.com', 'me.com', 'mac.com'], main: 'icloud.com' },
+    { names: ['proton', 'protonmail', 'pm'], domains: ['proton.me', 'protonmail.com', 'pm.me'], main: 'proton.me' },
+    { names: ['gmx'], domains: ['gmx.com', 'gmx.fr', 'gmx.net'], main: 'gmx.com' },
+    { names: ['aol'], domains: ['aol.com'], main: 'aol.com' },
+    { names: ['mail'], domains: ['mail.com'], main: 'mail.com' },
+    { names: ['yandex', 'ya'], domains: ['yandex.com', 'yandex.ru', 'ya.ru'], main: 'yandex.com' },
+    { names: ['qq'], domains: ['qq.com'], main: 'qq.com' }
+  ];
+  var VALID = {};
+  PROVIDERS.forEach(function (p) { p.domains.forEach(function (d) { VALID[d] = true; }); });
+  var EXACT = { 'gmail.com.fr': 'gmail.com' };
+  function dist1(a, b) {
+    // true when a and b differ by at most one edit: one insertion, one
+    // deletion, one substitution, or one adjacent transposition.
+    if (a === b) return true;
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1) return false;
+    var i, d;
+    if (la === lb) {
+      d = [];
+      for (i = 0; i < la; i++) if (a.charAt(i) !== b.charAt(i)) d.push(i);
+      if (d.length === 1) return true;
+      return d.length === 2 && d[1] === d[0] + 1 &&
+        a.charAt(d[0]) === b.charAt(d[1]) && a.charAt(d[1]) === b.charAt(d[0]);
+    }
+    if (la > lb) { var t = a; a = b; b = t; la = a.length; lb = b.length; }
+    var p0 = 0;
+    while (p0 < la && a.charAt(p0) === b.charAt(p0)) p0++;
+    return a.slice(p0) === b.slice(p0 + 1);
+  }
   var LANG = (document.documentElement.lang || 'en').indexOf('fr') === 0 ? 'fr' : 'en';
   var LABEL = LANG === 'fr' ? 'Vouliez-vous dire ' : 'Did you mean ';
   function suggestion(email) {
     var at = email.lastIndexOf('@');
     if (at < 1) return null;
     var dom = email.slice(at + 1).toLowerCase();
-    var fix = TYPO[dom] || null;
-    if (!fix && dom.indexOf('gmail.') === 0 && dom !== 'gmail.com') fix = 'gmail.com';
-    if (!fix) return null;
-    return email.slice(0, at + 1) + fix;
+    if (!dom || dom.indexOf('.') < 0) return null;
+    if (VALID[dom]) return null;
+    if (EXACT[dom]) return email.slice(0, at + 1) + EXACT[dom];
+    var dot = dom.indexOf('.');
+    var name = dom.slice(0, dot);
+    var suffix = dom.slice(dot + 1);
+    var i, j, k, p, cand;
+    // Provider name typed correctly, ending mistyped: gmail.cox -> gmail.com.
+    // An unknown ending on a real provider name is left alone (gmail.de,
+    // orange.com stay silent by design).
+    for (i = 0; i < PROVIDERS.length; i++) {
+      p = PROVIDERS[i];
+      if (p.names.indexOf(name) >= 0) {
+        for (j = 0; j < p.domains.length; j++) {
+          cand = p.domains[j];
+          if (suffix !== cand.slice(cand.indexOf('.') + 1) && dist1(suffix, cand.slice(cand.indexOf('.') + 1))) {
+            return email.slice(0, at + 1) + cand;
+          }
+        }
+        return null;
+      }
+    }
+    // Provider name mistyped by one edit. Several providers can match
+    // (mal.com is one edit from both mail.com and mac.com): the longest
+    // matching provider name wins, as the closest relative of the typo.
+    var best = null, fallback = null;
+    for (i = 0; i < PROVIDERS.length; i++) {
+      p = PROVIDERS[i];
+      var nameHit = false;
+      for (j = 0; j < p.names.length; j++) if (dist1(name, p.names[j])) nameHit = true;
+      if (!nameHit) continue;
+      for (k = 0; k < p.domains.length; k++) {
+        cand = p.domains[k];
+        var dname = cand.slice(0, cand.indexOf('.'));
+        var dsuffix = cand.slice(cand.indexOf('.') + 1);
+        if (dsuffix === suffix && dist1(name, dname)) {
+          if (!best || dname.length > best.len) best = { dom: cand, len: dname.length };
+        }
+      }
+      var msuf = p.main.slice(p.main.indexOf('.') + 1);
+      if (!fallback && dist1(suffix, msuf)) fallback = p.main;
+    }
+    if (best) return email.slice(0, at + 1) + best.dom;
+    if (fallback) return email.slice(0, at + 1) + fallback;
+    return null;
   }
+  window.__emailSuggestion = suggestion;
   function bind(id) {
     var input = document.getElementById(id);
     if (!input) return;
