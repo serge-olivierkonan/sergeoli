@@ -1404,7 +1404,7 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
   // prices, dates and short codes never match.
   function findSuspectNumber(t) {
     var toks = (t || '').split(/\s+/).map(function (x) {
-      return x.replace(/^[.,;:!?()«»""]+/, '').replace(/[.,;:!?()«»""]+$/, '');
+      return x.replace(/[()]/g, '').replace(/^[.,;:!?«»""]+/, '').replace(/[.,;:!?«»""]+$/, '');
     });
     var i, tok, digits, letters;
     // One unspaced token: 070809101Y, +225070809101X, 07-08-09-10-1Y.
@@ -1422,10 +1422,10 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
     var run = [];
     function flush() {
       var found = null;
-      if (run.length >= 3) {
-        var joined = run.join('');
-        var d = (joined.match(/\d/g) || []).length;
-        if (d >= 8 && /[A-Za-z]/.test(joined)) found = run.join(' ');
+      var joined = run.join('');
+      var d = (joined.match(/\d/g) || []).length;
+      if (((run.length >= 3 && d >= 8) || (run.length >= 2 && d >= 9)) && /[A-Za-z]/.test(joined)) {
+        found = run.join(' ');
       }
       run = [];
       return found;
