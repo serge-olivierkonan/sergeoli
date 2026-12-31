@@ -1771,5 +1771,43 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
   });
 })();
 </script>
+<style>
+      .to-top { position: fixed; left: 18px; bottom: 18px; z-index: 89; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; border: none; cursor: pointer; font: inherit; font-size: 1.3rem; font-weight: 700; line-height: 1; border-radius: 999px; box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, background-color .18s ease, visibility 0s linear .25s; }
+      .to-top.show { opacity: .6; visibility: visible; pointer-events: auto; transition: opacity .25s ease, background-color .18s ease; }
+      .to-top.show:hover, .to-top.show:focus-visible { opacity: 1; background: var(--accent-strong); }
+      @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+      </style>
+      <button type="button" id="toTopBtn" class="to-top" aria-label="Retour en haut" title="Retour en haut">↑</button>
+      <script>
+  (function () {
+    var btn = document.getElementById('toTopBtn');
+    var footer = document.querySelector('footer');
+    var panel = document.getElementById('asstPanel');
+    if (!btn) return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var chatOpen = panel && panel.classList.contains('open');
+      var scrolled = window.scrollY > window.innerHeight * 1.5;
+      btn.classList.toggle('show', scrolled && !chatOpen);
+      if (footer) {
+        var fr = footer.getBoundingClientRect();
+        var lift = Math.max(0, (window.innerHeight - fr.top) - 6);
+        btn.style.transform = lift > 0 ? 'translateY(' + (-lift) + 'px)' : '';
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    if (panel && window.MutationObserver) {
+      new MutationObserver(update).observe(panel, { attributes: true, attributeFilter: ['class'] });
+    }
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    update();
+  })();
+      </script>
 </body>
 </html>
