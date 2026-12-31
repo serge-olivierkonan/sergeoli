@@ -1406,37 +1406,45 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
     var toks = (t || '').split(/\s+/).map(function (x) {
       return x.replace(/[()]/g, '').replace(/^[.,;:!?«»""]+/, '').replace(/[.,;:!?«»""]+$/, '');
     });
-    var i, tok, digits, letters;
-    // One unspaced token: 070809101Y, +225070809101X, 07-08-09-10-1Y.
-    for (i = 0; i < toks.length; i++) {
-      tok = toks[i];
-      if (!/^[+\d][\dA-Za-z.\-]*$/.test(tok)) continue;
-      digits = (tok.match(/\d/g) || []).length;
-      letters = (tok.match(/[A-Za-z]/g) || []).length;
-      if (digits >= 7 && letters >= 1) return tok;
-    }
-    // Spaced groups, the way numbers are often written in Côte d'Ivoire:
-    // 07 08 09 10 1Y, +225 07 08 09 10 1Y, 0708 0910 1Y. A run of short
-    // digit-bearing groups totalling 8+ digits with a letter inside one
-    // group. Pure-digit runs (real numbers, prices, dates) never match.
-    var run = [];
-    function flush() {
+    var i, tok;
+    // Pass 1 — separator segments split by spaces: (202) 555-01Z3,
+    // +1 (202) 555-01Z3, 1 (202) 555-01Z3, and spaced groups such as
+    // 07 08 09 10 1Y. Consecutive phone fragments (digits, letters, +,
+    // -, .) whose combined digits reach 7 with a letter inside. Runs
+    // first so the note quotes the whole number, not just its tail.
+    // Words, pure-digit runs, prices and dates never match.
+    var frag = [];
+    function flushFrag() {
       var found = null;
-      var joined = run.join('');
-      var d = (joined.match(/\d/g) || []).length;
-      if (((run.length >= 3 && d >= 8) || (run.length >= 2 && d >= 9)) && /[A-Za-z]/.test(joined)) {
-        found = run.join(' ');
+      if (frag.length >= 2) {
+        var joined = frag.join('');
+        var d = (joined.match(/\d/g) || []).length;
+        if (d >= 7 && /[A-Za-z]/.test(joined)) found = frag.join(' ');
       }
-      run = [];
+      frag = [];
       return found;
     }
     for (i = 0; i < toks.length; i++) {
       tok = toks[i];
-      if (/^\+?[\dA-Za-z]{1,5}$/.test(tok) && /\d/.test(tok)) { run.push(tok); continue; }
-      var f = flush();
-      if (f) return f;
+      var dc = (tok.match(/\d/g) || []).length;
+      var isFrag = !/^(x|ext)\d+$/i.test(tok) && (/^[+\d][\dA-Za-z.\-]*$/.test(tok) ? dc >= 1
+        : (/^[A-Za-z][\dA-Za-z.\-]*$/.test(tok) && dc >= 2));
+      if (isFrag) { frag.push(tok); continue; }
+      var ff = flushFrag();
+      if (ff) return ff;
     }
-    return flush();
+    var lf = flushFrag();
+    if (lf) return lf;
+    // Pass 2 — one unspaced token: 070809101Y, 08981Z3041,
+    // +22508981Z3041, 202-555-01Z3, 555-01Z3.
+    for (i = 0; i < toks.length; i++) {
+      tok = toks[i];
+      if (!/^[+\d][\dA-Za-z.\-]*$/.test(tok)) continue;
+      var digits = (tok.match(/\d/g) || []).length;
+      var letters = (tok.match(/[A-Za-z]/g) || []).length;
+      if (letters >= 1 && (digits >= 7 || (digits >= 6 && /[-.]/.test(tok)))) return tok;
+    }
+    return null;
   }
 
   // --- Per-field state and UI (button + preview card under each textarea) ---
