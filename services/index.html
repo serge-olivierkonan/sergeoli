@@ -1783,6 +1783,7 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
     var btn = document.getElementById('toTopBtn');
     var footer = document.querySelector('footer');
     var panel = document.getElementById('asstPanel');
+    var asstBtn = document.getElementById('asstBtn');
     if (!btn) return;
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var ticking = false;
@@ -1795,6 +1796,7 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
         var fr = footer.getBoundingClientRect();
         var lift = Math.max(0, (window.innerHeight - fr.top) - 6);
         btn.style.transform = lift > 0 ? 'translateY(' + (-lift) + 'px)' : '';
+        if (asstBtn) asstBtn.style.transform = (!chatOpen && lift > 0) ? 'translateY(' + (-lift) + 'px)' : '';
       }
     }
     function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
