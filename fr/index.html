@@ -608,6 +608,8 @@
         .wl-consent { display: flex; gap: 9px; align-items: flex-start; margin: 14px 0 4px; color: var(--muted); font-size: .95em; }
         .wl-consent input { margin-top: 3px; }
         .wl-small { color: var(--muted); font-size: .9em; margin: 8px 0 0; }
+.fsug { margin: 9px 0 0; font-size: .88rem; line-height: 1.5; color: var(--muted); }
+.fsug button { font: inherit; font-weight: 700; color: var(--accent); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; }
         .wl-err { color: #B3261E; margin: 10px 0 0; }
         .wl-ok { border: 1px solid var(--accent); border-radius: 12px; padding: 14px 16px; }
       </style>
@@ -750,6 +752,68 @@
         });
       })();
     </script>
+<script>
+(function () {
+  // "Did you mean" for well-formed but mistyped email domains (gnail.com,
+  // gmail.cox, gmail.comm...). The format check cannot catch those, and a
+  // wrong address silently breaks the reply path. Suggestion only, one tap
+  // to accept, never blocks, never auto-corrects.
+  var TYPO = {
+    'gnail.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmial.com': 'gmail.com',
+    'gmaill.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cox': 'gmail.com',
+    'gmail.comm': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.co': 'gmail.com',
+    'gmail.om': 'gmail.com', 'gmail.com.fr': 'gmail.com', 'gmail.fr': 'gmail.com',
+    'yahho.com': 'yahoo.com', 'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com',
+    'hotmal.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'hotnail.com': 'hotmail.com',
+    'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com', 'outllok.com': 'outlook.com',
+    'icoud.com': 'icloud.com', 'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com',
+    'ornge.fr': 'orange.fr', 'orangee.fr': 'orange.fr', 'freee.fr': 'free.fr'
+  };
+  var LANG = (document.documentElement.lang || 'en').indexOf('fr') === 0 ? 'fr' : 'en';
+  var LABEL = LANG === 'fr' ? 'Vouliez-vous dire ' : 'Did you mean ';
+  function suggestion(email) {
+    var at = email.lastIndexOf('@');
+    if (at < 1) return null;
+    var dom = email.slice(at + 1).toLowerCase();
+    var fix = TYPO[dom] || null;
+    if (!fix && dom.indexOf('gmail.') === 0 && dom !== 'gmail.com') fix = 'gmail.com';
+    if (!fix) return null;
+    return email.slice(0, at + 1) + fix;
+  }
+  function bind(id) {
+    var input = document.getElementById(id);
+    if (!input) return;
+    var p = document.createElement('p');
+    p.className = 'fsug'; p.hidden = true;
+    var span = document.createElement('span');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    p.appendChild(span); p.appendChild(btn);
+    p.appendChild(document.createTextNode(LANG === 'fr' ? ' ?' : '?'));
+    var row = input.closest ? input.closest('.wl-row') : null;
+    var anchor = row || input.parentNode.querySelector('[data-err]') || input;
+    anchor.parentNode.insertBefore(p, anchor.nextSibling);
+    function check() {
+      var s = suggestion(input.value.trim());
+      if (s && s.toLowerCase() !== input.value.trim().toLowerCase()) {
+        span.textContent = LABEL;
+        btn.textContent = s;
+        p.hidden = false;
+      } else { p.hidden = true; }
+    }
+    btn.addEventListener('click', function () {
+      input.value = btn.textContent;
+      p.hidden = true;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.focus();
+    });
+    input.addEventListener('blur', check);
+    input.addEventListener('input', function () { if (!p.hidden) check(); });
+  }
+  bind('f-email');
+  bind('wl-email');
+})();
+</script>
   <script data-goatcounter="https://sergeoli.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script>
   document.addEventListener('click', function (e) {
