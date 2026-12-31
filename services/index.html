@@ -1274,11 +1274,13 @@ html[data-theme="dark"] .rw-use { color: #06130D; }
       use: 'Use this version', keep: 'Keep my text',
       note: 'Your original text is always saved with your enquiry.',
       warn: "This looks like it contains a password. Please don't share passwords here; describe the problem without it.",
+      origLabel: 'Original', verLabel: 'Version', colon: ':',
       labels: { 'f-goal': 'Goal (not sure yet)', 'f-anything': 'Anything else' } },
     fr: { btn: 'Améliorer mon message', busy: 'Amélioration…', tag: 'Version plus claire',
       use: 'Utiliser cette version', keep: 'Garder mon texte',
       note: "Votre texte d'origine reste toujours enregistré avec votre demande.",
       warn: "Ce texte semble contenir un mot de passe. Ne partagez pas de mot de passe ici : décrivez le problème sans l'indiquer.",
+      origLabel: 'Original', verLabel: 'Version', colon: ' :',
       labels: { 'f-goal': 'Objectif (pas encore sûr)', 'f-anything': 'Autre chose' } }
   };
   var S = STR[LANG];
@@ -1327,11 +1329,15 @@ html[data-theme="dark"] .rw-use { color: #06130D; }
   }
 
   // --- Per-field state and UI (button + preview card under each textarea) ---
+  // Version chain per field: the customer's own versions only. chain[0] is
+  // the original pre-rewrite text; each ACCEPTED rewrite ("Use this
+  // version") is appended in order. A preview discarded via "Keep my text"
+  // is a suggestion, never the customer's text, and is never stored.
   var states = {};
   function attach(id) {
     var ta = document.getElementById(id);
     if (!ta) return;
-    var st = states[id] = { orig: null, lastRewrite: null, busy: false };
+    var st = states[id] = { chain: [], pending: null, busy: false };
     var wrap = document.createElement('div'); wrap.className = 'rw';
     var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'rw-btn';
     btn.textContent = '✦ ' + S.btn;
@@ -1361,15 +1367,15 @@ html[data-theme="dark"] .rw-use { color: #06130D; }
         });
       }).then(function (res) {
         if (res.status === 200 && res.data.rewrite) {
-          // Keep the visitor's own words as the original: the text of the
-          // first rewrite request, refreshed only when they rewrite their
-          // own edited text again (not when they re-rewrite our rewrite).
-          if (st.orig === null || text !== st.lastRewrite) st.orig = text;
-          st.lastRewrite = res.data.rewrite;
+          // A preview is only a suggestion until accepted: keep it as
+          // pending (with the exact field text it was made from). A newer
+          // preview replaces an unaccepted older one.
+          st.pending = { input: text, rewrite: res.data.rewrite };
           txt.textContent = res.data.rewrite;
           warn.hidden = true; card.hidden = false;
           card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else if (res.data && res.data.blocked === 'credential') {
+          st.pending = null;
           card.hidden = true; warn.hidden = false;
         }
         // Any other outcome (rate limit, pause, network): silent fallback,
@@ -1380,27 +1386,43 @@ html[data-theme="dark"] .rw-use { color: #06130D; }
       });
     });
     use.addEventListener('click', function () {
-      if (st.lastRewrite) {
-        ta.value = st.lastRewrite;
+      if (st.pending) {
+        // Accept: the chain starts with the pre-rewrite text of the first
+        // accepted rewrite, then gains each accepted rewrite in order.
+        if (!st.chain.length) st.chain.push(st.pending.input);
+        st.chain.push(st.pending.rewrite);
+        ta.value = st.pending.rewrite;
+        st.pending = null;
         ta.dispatchEvent(new Event('input', { bubbles: true }));
       }
       card.hidden = true;
     });
-    keep.addEventListener('click', function () { card.hidden = true; });
+    keep.addEventListener('click', function () {
+      st.pending = null; // discarded preview: never stored
+      card.hidden = true;
+    });
   }
   attach('f-goal');
   attach('f-anything');
 
-  // The form's submit handler asks for the pre-rewrite originals, if any.
+  // The form's submit handler asks for the version chains, if any. A field
+  // contributes only when at least one rewrite was accepted for it (chain =
+  // original + accepted versions); with two chained fields, each block is
+  // headed by its field label.
   window.__rwOriginal = function () {
-    var parts = [];
+    var blocks = [];
     ['f-goal', 'f-anything'].forEach(function (id) {
       var st = states[id], ta = document.getElementById(id);
-      if (st && st.orig && ta && ta.value.trim()) parts.push({ id: id, orig: st.orig });
+      if (st && st.chain.length >= 2 && ta && ta.value.trim()) {
+        var lines = st.chain.map(function (v, i) {
+          return (i === 0 ? S.origLabel : S.verLabel + ' ' + (i + 1)) + S.colon + '\n' + v;
+        });
+        blocks.push({ id: id, text: lines.join('\n\n') });
+      }
     });
-    if (!parts.length) return '';
-    if (parts.length === 1) return parts[0].orig;
-    return parts.map(function (p) { return S.labels[p.id] + ':\n' + p.orig; }).join('\n\n');
+    if (!blocks.length) return '';
+    if (blocks.length === 1) return blocks[0].text;
+    return blocks.map(function (bl) { return '[' + S.labels[bl.id] + ']\n' + bl.text; }).join('\n\n');
   };
 
   initTs();
