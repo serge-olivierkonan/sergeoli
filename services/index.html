@@ -412,6 +412,11 @@ html[data-theme="dark"] .rw-use { color: #06130D; }
 @media (prefers-color-scheme: dark) { html:not([data-theme]) .rw-use { color: #06130D; } }
 .rw-keep { background: var(--surface); color: var(--text); border: 1.5px solid var(--line-strong); }
 .rw-note { margin: 10px 0 0; font-size: .82rem; color: var(--muted); }
+.rw-flag { margin: 10px 0 0; font-size: .88rem; font-weight: 600; line-height: 1.5; color: #B3261E; }
+html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) .rw-flag { color: #F2B8B5; } }
+.fsug { margin: 9px 0 0; font-size: .88rem; line-height: 1.5; color: var(--muted); }
+.fsug button { font: inherit; font-weight: 700; color: var(--accent); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; }
 .rw-warn { margin: 12px 0 0; }
     </style>
     <style id="anim-layer">
@@ -954,7 +959,7 @@ html[data-theme="dark"] .rw-use { color: #06130D; }
             <button class="btn btn-primary" type="submit" id="enquirySubmit">Send a business enquiry</button>
           </form>
           <div class="enquiry-success" id="enquirySuccess" hidden>
-            <p>Thank you — your enquiry is on its way. I reply within two working days.</p>
+            <p id="successText">Thank you — your enquiry is on its way. I reply within two working days.</p>
           </div>
           <p class="enquiry-fallback">Prefer email? Write to <a href="mailto:hello@serge-olivierkonan.com">hello@serge-olivierkonan.com</a></p>
         </div>
@@ -1251,6 +1256,7 @@ html[data-theme="dark"] .rw-use { color: #06130D; }
           }).then(function (res) {
             if (!res.ok) throw new Error('send failed');
             form.hidden = true;
+            var st = document.getElementById('successText'); if (st) st.textContent = 'Thank you — your enquiry is on its way. I’ll reply to ' + payload['Email'] + ' within two working days.';
             successBox.hidden = false;
             successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }).catch(function () {
@@ -1265,6 +1271,68 @@ html[data-theme="dark"] .rw-use { color: #06130D; }
     </script>
 <script>
 (function () {
+  // "Did you mean" for well-formed but mistyped email domains (gnail.com,
+  // gmail.cox, gmail.comm...). The format check cannot catch those, and a
+  // wrong address silently breaks the reply path. Suggestion only, one tap
+  // to accept, never blocks, never auto-corrects.
+  var TYPO = {
+    'gnail.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmial.com': 'gmail.com',
+    'gmaill.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cox': 'gmail.com',
+    'gmail.comm': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.co': 'gmail.com',
+    'gmail.om': 'gmail.com', 'gmail.com.fr': 'gmail.com', 'gmail.fr': 'gmail.com',
+    'yahho.com': 'yahoo.com', 'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com',
+    'hotmal.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'hotnail.com': 'hotmail.com',
+    'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com', 'outllok.com': 'outlook.com',
+    'icoud.com': 'icloud.com', 'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com',
+    'ornge.fr': 'orange.fr', 'orangee.fr': 'orange.fr', 'freee.fr': 'free.fr'
+  };
+  var LANG = (document.documentElement.lang || 'en').indexOf('fr') === 0 ? 'fr' : 'en';
+  var LABEL = LANG === 'fr' ? 'Vouliez-vous dire ' : 'Did you mean ';
+  function suggestion(email) {
+    var at = email.lastIndexOf('@');
+    if (at < 1) return null;
+    var dom = email.slice(at + 1).toLowerCase();
+    var fix = TYPO[dom] || null;
+    if (!fix && dom.indexOf('gmail.') === 0 && dom !== 'gmail.com') fix = 'gmail.com';
+    if (!fix) return null;
+    return email.slice(0, at + 1) + fix;
+  }
+  function bind(id) {
+    var input = document.getElementById(id);
+    if (!input) return;
+    var p = document.createElement('p');
+    p.className = 'fsug'; p.hidden = true;
+    var span = document.createElement('span');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    p.appendChild(span); p.appendChild(btn);
+    p.appendChild(document.createTextNode(LANG === 'fr' ? ' ?' : '?'));
+    var row = input.closest ? input.closest('.wl-row') : null;
+    var anchor = row || input.parentNode.querySelector('[data-err]') || input;
+    anchor.parentNode.insertBefore(p, anchor.nextSibling);
+    function check() {
+      var s = suggestion(input.value.trim());
+      if (s && s.toLowerCase() !== input.value.trim().toLowerCase()) {
+        span.textContent = LABEL;
+        btn.textContent = s;
+        p.hidden = false;
+      } else { p.hidden = true; }
+    }
+    btn.addEventListener('click', function () {
+      input.value = btn.textContent;
+      p.hidden = true;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.focus();
+    });
+    input.addEventListener('blur', check);
+    input.addEventListener('input', function () { if (!p.hidden) check(); });
+  }
+  bind('f-email');
+  bind('wl-email');
+})();
+</script>
+<script>
+(function () {
   var form = document.getElementById('enquiryForm');
   if (!form) return;
   var LANG = (document.documentElement.lang || 'en').indexOf('fr') === 0 ? 'fr' : 'en';
@@ -1274,12 +1342,14 @@ html[data-theme="dark"] .rw-use { color: #06130D; }
       use: 'Use this version', keep: 'Keep my text',
       note: 'Your original text is always saved with your enquiry.',
       warn: "This looks like it contains a password. Please don't share passwords here; describe the problem without it.",
+      flag: 'Please check this number in your message: ',
       origLabel: 'Original', verLabel: 'Version', colon: ':',
       labels: { 'f-goal': 'Goal (not sure yet)', 'f-anything': 'Anything else' } },
     fr: { btn: 'Améliorer mon message', busy: 'Amélioration…', tag: 'Version plus claire',
       use: 'Utiliser cette version', keep: 'Garder mon texte',
       note: "Votre texte d'origine reste toujours enregistré avec votre demande.",
       warn: "Ce texte semble contenir un mot de passe. Ne partagez pas de mot de passe ici : décrivez le problème sans l'indiquer.",
+      flag: 'Pensez à vérifier ce numéro dans votre message : ',
       origLabel: 'Original', verLabel: 'Version', colon: ' :',
       labels: { 'f-goal': 'Objectif (pas encore sûr)', 'f-anything': 'Autre chose' } }
   };
@@ -1328,6 +1398,22 @@ html[data-theme="dark"] .rw-use { color: #06130D; }
     });
   }
 
+  // A phone-like token that mixes letters into the digits (070809101Y) is
+  // almost certainly a typo, but the rewrite must never alter it: flag it
+  // under the preview and let the visitor decide. Pure digit strings,
+  // prices, dates and short codes never match.
+  function findSuspectNumber(t) {
+    var toks = (t || '').split(/\s+/);
+    for (var i = 0; i < toks.length; i++) {
+      var tok = toks[i].replace(/^[.,;:!?()«»""]+/, '').replace(/[.,;:!?()«»""]+$/, '');
+      if (!/^[+\d][\dA-Za-z.\-]*$/.test(tok)) continue;
+      var digits = (tok.match(/\d/g) || []).length;
+      var letters = (tok.match(/[A-Za-z]/g) || []).length;
+      if (digits >= 7 && letters >= 1) return tok;
+    }
+    return null;
+  }
+
   // --- Per-field state and UI (button + preview card under each textarea) ---
   // Version chain per field: the customer's own versions only. chain[0] is
   // the original pre-rewrite text; each ACCEPTED rewrite ("Use this
@@ -1347,9 +1433,10 @@ html[data-theme="dark"] .rw-use { color: #06130D; }
     var row = document.createElement('div'); row.className = 'rw-row';
     var use = document.createElement('button'); use.type = 'button'; use.className = 'rw-use'; use.textContent = S.use;
     var keep = document.createElement('button'); keep.type = 'button'; keep.className = 'rw-keep'; keep.textContent = S.keep;
+    var flag = document.createElement('p'); flag.className = 'rw-flag'; flag.hidden = true;
     var note = document.createElement('p'); note.className = 'rw-note'; note.textContent = S.note;
     row.appendChild(use); row.appendChild(keep);
-    card.appendChild(tag); card.appendChild(txt); card.appendChild(row); card.appendChild(note);
+    card.appendChild(tag); card.appendChild(txt); card.appendChild(flag); card.appendChild(row); card.appendChild(note);
     var warn = document.createElement('p'); warn.className = 'form-error rw-warn'; warn.hidden = true; warn.textContent = S.warn;
     wrap.appendChild(btn); wrap.appendChild(card); wrap.appendChild(warn);
     ta.parentNode.insertBefore(wrap, ta.nextSibling);
@@ -1372,6 +1459,8 @@ html[data-theme="dark"] .rw-use { color: #06130D; }
           // preview replaces an unaccepted older one.
           st.pending = { input: text, rewrite: res.data.rewrite };
           txt.textContent = res.data.rewrite;
+          var suspect = findSuspectNumber(res.data.rewrite);
+          if (suspect) { flag.textContent = S.flag + suspect; flag.hidden = false; } else { flag.hidden = true; }
           warn.hidden = true; card.hidden = false;
           card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else if (res.data && res.data.blocked === 'credential') {
