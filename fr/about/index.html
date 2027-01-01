@@ -594,12 +594,12 @@
               <button class="btn btn-primary" type="submit" id="wl-btn">Rejoindre la liste</button>
             </div>
             <label class="wl-consent"><input type="checkbox" id="wl-consent" /> <span>Me prévenir par e-mail lors d'un lancement. Un e-mail par mois maximum, aucun spam.</span></label>
-            <p class="wl-err" id="wl-err" hidden>Un problème est survenu. Réessayez, ou écrivez à <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="89e1ece5e5e6c9faecfbeeeca4e6e5e0ffe0ecfbe2e6e7e8e7a7eae6e4">[email&#160;protected]</a>.</p>
-            <p class="wl-err" id="wl-err-consent" hidden>Merci de cocher la case de consentement.</p>
-            <p class="wl-err" id="wl-err-email" hidden>Cette adresse e-mail semble incorrecte — merci de la vérifier.</p>
+            <p class="wl-err" id="wl-err" role="alert" hidden>Un problème est survenu. Réessayez, ou écrivez à <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="89e1ece5e5e6c9faecfbeeeca4e6e5e0ffe0ecfbe2e6e7e8e7a7eae6e4">[email&#160;protected]</a>.</p>
+            <p class="wl-err" id="wl-err-consent" role="alert" hidden>Merci de cocher la case de consentement.</p>
+            <p class="wl-err" id="wl-err-email" role="alert" hidden>Cette adresse e-mail semble incorrecte — merci de la vérifier.</p>
             <p class="wl-small">Aucun spam. Désinscription à tout moment.</p>
           </form>
-          <div class="wl-ok" id="wl-ok" hidden>Vous êtes sur la liste. Surveillez votre boîte mail pour l'e-mail de confirmation.</div>
+          <div class="wl-ok" id="wl-ok" role="status" hidden>Vous êtes sur la liste. Surveillez votre boîte mail pour l'e-mail de confirmation.</div>
         </div>
       </section>
       <footer class="svc-foot">
@@ -798,6 +798,11 @@
         var errConsent = document.getElementById('wl-err-consent');
         var errEmail = document.getElementById('wl-err-email');
         var okBox = document.getElementById('wl-ok');
+        function showWlError(el, focusEl) {
+          var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+          if (focusEl) focusEl.focus({ preventScroll: true });
+        }
         var sugShownFor = null;
         document.getElementById('wl-email').addEventListener('input', function () {
           if (document.getElementById('wl-email').value.trim() !== sugShownFor) sugShownFor = null;
@@ -809,8 +814,8 @@
           errEmail.hidden = true;
           var email = document.getElementById('wl-email').value.trim();
           var consent = document.getElementById('wl-consent').checked;
-          if (!consent) { errConsent.hidden = false; return; }
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEmail.hidden = false; return; }
+          if (!consent) { errConsent.hidden = false; showWlError(errConsent, document.getElementById('wl-consent')); return; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEmail.hidden = false; showWlError(errEmail, document.getElementById('wl-email')); return; }
           if (window.__emailSuggestion) {
             var sug = window.__emailSuggestion(email);
             if (sug && sug.toLowerCase() !== email.toLowerCase() && sugShownFor !== email) {
@@ -837,6 +842,7 @@
             okBox.hidden = false;
           }).catch(function () {
             errBox.hidden = false;
+            showWlError(errBox, null);
           }).finally(function () {
             btn.disabled = false;
             btn.textContent = original;
