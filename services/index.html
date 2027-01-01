@@ -1477,6 +1477,8 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
       use: 'Use this version', keep: 'Keep my text',
       note: 'Your original text is always saved with your enquiry.',
       warn: "This looks like it contains a password. Please don't share passwords here; describe the problem without it.",
+      fail: "Couldn't improve just now. Your text is unchanged, and you can send it as is.",
+      empty: 'Write your message first, then I can improve it.',
       flag: 'Please check this number in your message: ',
       origLabel: 'Original', verLabel: 'Version', colon: ':',
       labels: { 'f-goal': 'Goal (not sure yet)', 'f-anything': 'Anything else' } },
@@ -1484,6 +1486,8 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
       use: 'Utiliser cette version', keep: 'Garder mon texte',
       note: "Votre texte d'origine reste toujours enregistré avec votre demande.",
       warn: "Ce texte semble contenir un mot de passe. Ne partagez pas de mot de passe ici : décrivez le problème sans l'indiquer.",
+      fail: "Amélioration impossible pour le moment. Votre texte est inchangé, vous pouvez l'envoyer tel quel.",
+      empty: "Écrivez d'abord votre message, puis je pourrai l'améliorer.",
       flag: 'Pensez à vérifier ce numéro dans votre message : ',
       origLabel: 'Original', verLabel: 'Version', colon: ' :',
       labels: { 'f-goal': 'Objectif (pas encore sûr)', 'f-anything': 'Autre chose' } }
@@ -1606,13 +1610,17 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
     row.appendChild(use); row.appendChild(keep);
     card.appendChild(tag); card.appendChild(txt); card.appendChild(flag); card.appendChild(row); card.appendChild(note);
     var warn = document.createElement('p'); warn.className = 'form-error rw-warn'; warn.hidden = true; warn.textContent = S.warn;
-    wrap.appendChild(btn); wrap.appendChild(card); wrap.appendChild(warn);
+    var fail = document.createElement('p'); fail.className = 'form-error rw-warn'; fail.hidden = true;
+    wrap.appendChild(btn); wrap.appendChild(card); wrap.appendChild(warn); wrap.appendChild(fail);
+    function showFail(msg) { fail.textContent = msg; warn.hidden = true; fail.hidden = false; }
     ta.parentNode.insertBefore(wrap, ta.nextSibling);
 
     btn.addEventListener('click', function () {
       var text = ta.value.trim();
-      if (!text || st.busy) return;
+      if (st.busy) return;
+      if (!text) { showFail(S.empty); ta.focus(); return; }
       st.busy = true; btn.disabled = true; var old = btn.textContent; btn.textContent = S.busy;
+      fail.hidden = true;
       getToken().then(function (token) {
         return fetch(API, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -1629,15 +1637,19 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
           txt.textContent = res.data.rewrite;
           var suspect = findSuspectNumber(res.data.rewrite);
           if (suspect) { flag.textContent = S.flag + suspect; flag.hidden = false; } else { flag.hidden = true; }
-          warn.hidden = true; card.hidden = false;
+          warn.hidden = true; fail.hidden = true; card.hidden = false;
           card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else if (res.data && res.data.blocked === 'credential') {
           st.pending = null;
-          card.hidden = true; warn.hidden = false;
+          card.hidden = true; fail.hidden = true; warn.hidden = false;
+        } else {
+          // Any other outcome (rate limit, pause, upstream failure such as
+          // the completeness guard giving up): the visitor's text stays
+          // untouched and the form keeps working exactly as before, but
+          // the failure is shown instead of staying silent.
+          showFail(S.fail);
         }
-        // Any other outcome (rate limit, pause, network): silent fallback,
-        // the form keeps working exactly as before.
-      }).catch(function () { /* silent fallback */ }).finally(function () {
+      }).catch(function () { showFail(S.fail); }).finally(function () {
         st.busy = false; btn.disabled = false; btn.textContent = old;
         refreshTs();
       });
