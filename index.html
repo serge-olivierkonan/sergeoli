@@ -1162,5 +1162,24 @@
     update();
   })();
       </script>
+<style>
+      html.pills-clear #toTopBtn, html.pills-clear .asst-btn { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+      </style>
+<script>
+  (function () {
+    // Fix 2 (1 Jan 2027): keep both pills off form controls — hide the
+    // back-to-top pill and the assistant button while any form is on screen.
+    var forms = document.querySelectorAll('form');
+    if (!forms.length || !window.IntersectionObserver) return;
+    var inView = new Set();
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target);
+      });
+      document.documentElement.classList.toggle('pills-clear', inView.size > 0);
+    });
+    forms.forEach(function (f) { obs.observe(f); });
+  })();
+      </script>
 </body>
 </html>
