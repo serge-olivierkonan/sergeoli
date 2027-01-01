@@ -833,6 +833,7 @@
           }).then(function (res) {
             if (!res.ok) throw new Error('send failed');
             form.hidden = true;
+            okBox.textContent = "You're on the list as " + email + ". Watch your inbox for a confirmation email.";
             okBox.hidden = false;
           }).catch(function () {
             errBox.hidden = false;

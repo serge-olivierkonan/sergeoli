@@ -1062,6 +1062,7 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
           }).then(function (res) {
             if (!res.ok) throw new Error('send failed');
             form.hidden = true;
+            okBox.textContent = "Vous êtes sur la liste avec l'adresse " + email + ". Surveillez votre boîte mail pour l'e-mail de confirmation.";
             okBox.hidden = false;
           }).catch(function () {
             errBox.hidden = false;
