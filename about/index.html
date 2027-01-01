@@ -798,6 +798,10 @@
         var errConsent = document.getElementById('wl-err-consent');
         var errEmail = document.getElementById('wl-err-email');
         var okBox = document.getElementById('wl-ok');
+        var sugShownFor = null;
+        document.getElementById('wl-email').addEventListener('input', function () {
+          if (document.getElementById('wl-email').value.trim() !== sugShownFor) sugShownFor = null;
+        });
         form.addEventListener('submit', function (ev) {
           ev.preventDefault();
           errBox.hidden = true;
@@ -807,6 +811,14 @@
           var consent = document.getElementById('wl-consent').checked;
           if (!consent) { errConsent.hidden = false; return; }
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEmail.hidden = false; return; }
+          if (window.__emailSuggestion) {
+            var sug = window.__emailSuggestion(email);
+            if (sug && sug.toLowerCase() !== email.toLowerCase() && sugShownFor !== email) {
+              sugShownFor = email;
+              document.getElementById('wl-email').dispatchEvent(new Event('blur'));
+              return;
+            }
+          }
           var payload = {};
           payload['Email'] = email;
           payload['Interest'] = document.getElementById('wl-interest').value;

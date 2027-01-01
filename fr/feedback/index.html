@@ -877,6 +877,10 @@
   });
   emailInput.addEventListener('blur', checkSug);
   emailInput.addEventListener('input', function () { if (!sug.hidden) checkSug(); });
+  var sugShownFor = null;
+  emailInput.addEventListener('input', function () {
+    if (emailInput.value.trim() !== sugShownFor) sugShownFor = null;
+  });
 
   // --- Turnstile: own widget, same pattern as the other forms. ---
   var tsId = null, tsReady = false, storedToken = null, storedAt = 0,
@@ -931,6 +935,14 @@
     var message = document.getElementById('fb-message').value.trim();
     if (!message) { showStatus('err', S.empty); document.getElementById('fb-message').focus(); return; }
     var email = emailInput.value.trim();
+    if (email) {
+      var fsug = suggestion(email);
+      if (fsug && fsug.toLowerCase() !== email.toLowerCase() && sugShownFor !== email) {
+        sugShownFor = email;
+        checkSug();
+        return;
+      }
+    }
     btn.disabled = true;
     btn.textContent = S.busy;
     status.className = 'fb-status';

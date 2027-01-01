@@ -1027,6 +1027,10 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
         var errConsent = document.getElementById('wl-err-consent');
         var errEmail = document.getElementById('wl-err-email');
         var okBox = document.getElementById('wl-ok');
+        var sugShownFor = null;
+        document.getElementById('wl-email').addEventListener('input', function () {
+          if (document.getElementById('wl-email').value.trim() !== sugShownFor) sugShownFor = null;
+        });
         form.addEventListener('submit', function (ev) {
           ev.preventDefault();
           errBox.hidden = true;
@@ -1036,6 +1040,14 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
           var consent = document.getElementById('wl-consent').checked;
           if (!consent) { errConsent.hidden = false; return; }
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEmail.hidden = false; return; }
+          if (window.__emailSuggestion) {
+            var sug = window.__emailSuggestion(email);
+            if (sug && sug.toLowerCase() !== email.toLowerCase() && sugShownFor !== email) {
+              sugShownFor = email;
+              document.getElementById('wl-email').dispatchEvent(new Event('blur'));
+              return;
+            }
+          }
           var payload = {};
           payload['Email'] = email;
           payload['Interest'] = document.getElementById('wl-interest').value;
@@ -1106,6 +1118,7 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
         var successBox = document.getElementById('enquirySuccess');
         var formError = document.getElementById('formError');
         var submitBtn = document.getElementById('enquirySubmit');
+        var sugShownFor = null;
         var YES = 'Yes';
         var ABROAD = 'Abroad';
 
@@ -1197,6 +1210,9 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
         /* Clear a question's error as soon as it is answered */
         document.getElementById('f-name').addEventListener('input', function () { setErr('name', null); });
         document.getElementById('f-email').addEventListener('input', function () { setErr('email', null); });
+        document.getElementById('f-email').addEventListener('input', function () {
+          if (document.getElementById('f-email').value.trim() !== sugShownFor) sugShownFor = null;
+        });
         document.getElementById('f-goal').addEventListener('input', function () { setErr('goal', null); });
 
         function validate() {
@@ -1223,6 +1239,16 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
           ev.preventDefault();
           formError.hidden = true;
           if (!validate()) return;
+          var emailEl = document.getElementById('f-email');
+          var emailVal = emailEl.value.trim();
+          if (window.__emailSuggestion) {
+            var esug = window.__emailSuggestion(emailVal);
+            if (esug && esug.toLowerCase() !== emailVal.toLowerCase() && sugShownFor !== emailVal) {
+              sugShownFor = emailVal;
+              emailEl.dispatchEvent(new Event('blur'));
+              return;
+            }
+          }
           var payload = {};
           var ot;
           payload['Name'] = document.getElementById('f-name').value.trim();
