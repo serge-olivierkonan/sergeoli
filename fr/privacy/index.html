@@ -730,7 +730,10 @@
   (function () {
     // Fix 2 (1 Jan 2027): keep both pills off form controls — hide the
     // back-to-top pill and the assistant button while any form is on screen.
-    var forms = document.querySelectorAll('form');
+    // Fix 8b (1 Jan 2027): the watch list also covers the non-form links and
+    // buttons the Fix 8 sweep found the pills could cover (follow/contact
+    // rows, booking and CTA buttons, card go-links, FAQ text links).
+    var forms = document.querySelectorAll('form, .follow-link, .contact-row, a.btn, .faq-more a, .go a');
     if (!forms.length || !window.IntersectionObserver) return;
     var inView = new Set();
     var obs = new IntersectionObserver(function (entries) {
