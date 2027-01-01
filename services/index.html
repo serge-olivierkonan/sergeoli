@@ -1853,7 +1853,7 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
     var det = detect(norm(v));
     if (det && det !== uiLang) setLang(det);
     convo.push({ role: 'user', text: v }); saveConvo();
-    getToken().then(function (token) {
+    getToken().catch(function (e) { e = e || new Error('ts'); e.__ts = true; throw e; }).then(function (token) {
       return fetch(API, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token: token, messages: convo })
@@ -1871,7 +1871,7 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
       else if (res.status === 503) { fail('paused'); }
       else if (res.status === 403) { fail('challenge'); }
       else { fail('generic'); }
-    }).catch(function () { fail('challenge'); }).finally(function () {
+    }).catch(function (e) { fail(e && e.__ts ? 'challenge' : 'generic'); }).finally(function () {
       busy = false; sendBtn.disabled = false; sendBtn.textContent = STR[uiLang].send;
       refreshTs();
     });
