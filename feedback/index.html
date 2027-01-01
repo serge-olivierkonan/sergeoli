@@ -480,15 +480,16 @@
             setTimeout(function () { btn.classList.remove('copied'); btn.setAttribute('aria-label', 'Copy link'); }, 1600);
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText('https://sergeoli.com').then(done, done);
+            navigator.clipboard.writeText('https://sergeoli.com').then(done, function () {});
           } else {
             var ta = document.createElement('textarea');
             ta.value = 'https://sergeoli.com';
             document.body.appendChild(ta);
             ta.select();
-            try { document.execCommand('copy'); } catch (e) {}
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) {}
             document.body.removeChild(ta);
-            done();
+            if (ok) done();
           }
         });
       })();
