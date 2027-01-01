@@ -480,10 +480,10 @@
             setTimeout(function () { btn.classList.remove('copied'); btn.setAttribute('aria-label', 'Copier le lien'); }, 1600);
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText('https://sergeoli.com/fr/privacy/').then(done, function () {});
+            navigator.clipboard.writeText('https://sergeoli.com/fr/feedback/').then(done, function () {});
           } else {
             var ta = document.createElement('textarea');
-            ta.value = 'https://sergeoli.com/fr/privacy/';
+            ta.value = 'https://sergeoli.com/fr/feedback/';
             document.body.appendChild(ta);
             ta.select();
             var ok = false;
