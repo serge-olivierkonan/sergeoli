@@ -767,7 +767,9 @@
     ok: 'Merci, votre message m\u2019est bien parvenu. Je lis chacun d\u2019eux.',
     okMail: 'Merci, votre message m\u2019est bien parvenu. Je lis chacun d\u2019eux ; si une r\u00e9ponse s\u2019impose, je vous \u00e9crirai \u00e0 {email}.',
     error: 'L\u2019envoi n\u2019a pas abouti. R\u00e9essayez, ou \u00e9crivez \u00e0 feedback@serge-olivierkonan.com.',
-    blocked: 'Votre message semble contenir un mot de passe ou un secret du m\u00eame ordre. Retirez-le, puis renvoyez votre message.'
+    blocked: 'Votre message semble contenir un mot de passe ou un secret du m\u00eame ordre. Retirez-le, puis renvoyez votre message.',
+    badEmail: 'Cette adresse e-mail semble incorrecte — merci de la vérifier.',
+    security: 'La vérification de sécurité n’a pas abouti. Réessayez, ou écrivez à feedback@serge-olivierkonan.com.'
   };
 
   // --- Email typo suggestion (same table and behaviour as the enquiry
@@ -943,6 +945,12 @@
         return;
       }
     }
+    // Fix 5 (1 Jan 2027): format check for the optional email field.
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showStatus('err', S.badEmail);
+      emailInput.focus();
+      return;
+    }
     btn.disabled = true;
     btn.textContent = S.busy;
     status.className = 'fb-status';
@@ -958,8 +966,7 @@
           email: email,
           lang: LANG
         })
-      });
-    }).then(function (r) {
+      }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (data) {
         if (r.ok && data.ok) {
           form.reset();
@@ -971,6 +978,10 @@
           showStatus('err', S.error);
         }
       });
+      });
+    }, function () {
+      // Fix 5 (1 Jan 2027): token (security check) failures get their own message.
+      showStatus('err', S.security);
     }).catch(function () {
       showStatus('err', S.error);
     }).then(function () {

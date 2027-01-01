@@ -767,7 +767,9 @@
     ok: 'Thank you, your feedback is with me now. I read every message.',
     okMail: 'Thank you, your feedback is with me now. I read every message; if a reply is needed, I will write to {email}.',
     error: 'That did not go through. Please try again, or write to feedback@serge-olivierkonan.com.',
-    blocked: 'Your message looks like it contains a password or a similar secret. Please remove it and send again.'
+    blocked: 'Your message looks like it contains a password or a similar secret. Please remove it and send again.',
+    badEmail: 'That email address doesn\'t look right — please check it.',
+    security: 'The security check didn\'t pass. Please try again, or write to feedback@serge-olivierkonan.com.'
   };
 
   // --- Email typo suggestion (same table and behaviour as the enquiry
@@ -943,6 +945,12 @@
         return;
       }
     }
+    // Fix 5 (1 Jan 2027): format check for the optional email field.
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showStatus('err', S.badEmail);
+      emailInput.focus();
+      return;
+    }
     btn.disabled = true;
     btn.textContent = S.busy;
     status.className = 'fb-status';
@@ -958,8 +966,7 @@
           email: email,
           lang: LANG
         })
-      });
-    }).then(function (r) {
+      }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (data) {
         if (r.ok && data.ok) {
           form.reset();
@@ -971,6 +978,10 @@
           showStatus('err', S.error);
         }
       });
+      });
+    }, function () {
+      // Fix 5 (1 Jan 2027): token (security check) failures get their own message.
+      showStatus('err', S.security);
     }).catch(function () {
       showStatus('err', S.error);
     }).then(function () {
