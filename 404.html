@@ -2,6 +2,12 @@
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
+    <script>
+      (function () {
+        var p = location.pathname;
+        if (p === '/fr' || p.indexOf('/fr/') === 0) document.documentElement.lang = 'fr';
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
