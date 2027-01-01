@@ -920,7 +920,7 @@
       var wResolve = function (t) { if (!done) { done = true; resolve(t); } };
       var wReject = function (e) { if (!done) { done = true; reject(e); } };
       waitResolve = wResolve; waitReject = wReject;
-      setTimeout(function () { wReject(new Error('ts-timeout')); }, 12000);
+      setTimeout(function () { wReject(new Error('ts-timeout')); }, 30000);
       try { window.turnstile.reset(tsId); } catch (e) {}
     });
   }
