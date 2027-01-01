@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://sergeoli.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergeoli.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sergeoli.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergeoli.com/"/>
+  </url>
+  <url>
+    <loc>https://sergeoli.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergeoli.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sergeoli.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergeoli.com/"/>
+  </url>
+  <url>
+    <loc>https://sergeoli.com/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergeoli.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sergeoli.com/fr/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergeoli.com/services/"/>
+  </url>
+  <url>
+    <loc>https://sergeoli.com/fr/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergeoli.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sergeoli.com/fr/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergeoli.com/services/"/>
+  </url>
+  <url>
+    <loc>https://sergeoli.com/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergeoli.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sergeoli.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergeoli.com/about/"/>
+  </url>
+  <url>
+    <loc>https://sergeoli.com/fr/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergeoli.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sergeoli.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergeoli.com/about/"/>
+  </url>
+  <url>
+    <loc>https://sergeoli.com/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergeoli.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sergeoli.com/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergeoli.com/privacy/"/>
+  </url>
+  <url>
+    <loc>https://sergeoli.com/fr/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergeoli.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sergeoli.com/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergeoli.com/privacy/"/>
+  </url>
+  <url>
+    <loc>https://sergeoli.com/feedback/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergeoli.com/feedback/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sergeoli.com/fr/feedback/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergeoli.com/feedback/"/>
+  </url>
+  <url>
+    <loc>https://sergeoli.com/fr/feedback/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sergeoli.com/feedback/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sergeoli.com/fr/feedback/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sergeoli.com/feedback/"/>
+  </url>
+</urlset>
