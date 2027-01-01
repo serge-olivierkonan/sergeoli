@@ -729,13 +729,13 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
             <div class="fq" data-q="name">
               <label class="fq-label" for="f-name">Votre nom <span class="req" aria-hidden="true">*</span></label>
               <input class="ftext" type="text" id="f-name" autocomplete="name" />
-              <p class="ferr" data-err hidden>Merci d'indiquer votre nom.</p>
+              <p class="ferr" data-err role="alert" hidden>Merci d'indiquer votre nom.</p>
             </div>
 
             <div class="fq" data-q="email">
               <label class="fq-label" for="f-email">Votre adresse e-mail <span class="req" aria-hidden="true">*</span></label>
               <input class="ftext" type="email" id="f-email" autocomplete="email" />
-              <p class="ferr" data-err data-msg-empty="Merci d'indiquer votre adresse e-mail." data-msg-invalid="Cette adresse e-mail semble incorrecte — merci de la vérifier." hidden></p>
+              <p class="ferr" data-err role="alert" data-msg-empty="Merci d'indiquer votre adresse e-mail." data-msg-invalid="Cette adresse e-mail semble incorrecte — merci de la vérifier." hidden></p>
             </div>
 
             <div class="fq" data-q="based">
@@ -749,7 +749,7 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
               <div class="other-wrap" hidden>
                 <input class="ftext" type="text" data-other-text aria-label="Où êtes-vous installé — précisez" placeholder="Précisez" />
               </div>
-              <p class="ferr" data-err hidden>Merci de choisir où vous êtes installé.</p>
+              <p class="ferr" data-err role="alert" hidden>Merci de choisir où vous êtes installé.</p>
             </div>
 
             <div class="fq" data-q="heard">
@@ -779,7 +779,7 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
                 <label class="opt"><input type="checkbox" name="svc" value="Conseil produit" data-svc="advisory" /><span>Conseil produit</span></label>
                 <label class="opt"><input type="checkbox" name="svc" value="Je ne sais pas encore — je veux être conseillé" data-svc="notsure" /><span>Je ne sais pas encore — je veux être conseillé</span></label>
               </div>
-              <p class="ferr" data-err hidden>Merci de cocher au moins un service.</p>
+              <p class="ferr" data-err role="alert" hidden>Merci de cocher au moins un service.</p>
             </div>
 
             <div class="svc-block" data-block="website" hidden>
@@ -941,7 +941,7 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
               <div class="fq" data-q="goal">
                 <label class="fq-label" for="f-goal">En quelques mots, qu'est-ce que vous cherchez à obtenir ? <span class="req" aria-hidden="true">*</span></label>
                 <textarea class="ftext" id="f-goal" rows="3"></textarea>
-                <p class="ferr" data-err hidden>Quelques mots m'aideront à vous orienter.</p>
+                <p class="ferr" data-err role="alert" hidden>Quelques mots m'aideront à vous orienter.</p>
               </div>
             </div>
 
@@ -972,10 +972,10 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
             </div>
 
             <p class="consent">Je répondrai à l'adresse e-mail que vous avez indiquée. Vos réponses servent uniquement à préparer votre devis. (<a href="/fr/privacy/">Confidentialité</a>)</p>
-            <p class="form-error" id="formError" hidden>Un problème est survenu et votre demande n'a pas été envoyée. Merci de réessayer, ou écrivez à <a href="/cdn-cgi/l/email-protection#254d4049494a655640574240084a494c534c40574e4a4b444b0b464a48"><span class="__cf_email__" data-cfemail="3b535e5757547b485e495c5e165457524d525e495054555a5515585456">[email&#160;protected]</span></a>.</p>
+            <p class="form-error" id="formError" role="alert" hidden>Un problème est survenu et votre demande n'a pas été envoyée. Merci de réessayer, ou écrivez à <a href="/cdn-cgi/l/email-protection#254d4049494a655640574240084a494c534c40574e4a4b444b0b464a48"><span class="__cf_email__" data-cfemail="3b535e5757547b485e495c5e165457524d525e495054555a5515585456">[email&#160;protected]</span></a>.</p>
             <button class="btn btn-primary" type="submit" id="enquirySubmit">Envoyer une demande professionnelle</button>
           </form>
-          <div class="enquiry-success" id="enquirySuccess" hidden>
+          <div class="enquiry-success" id="enquirySuccess" role="status" hidden>
             <p id="successText">Merci — votre demande est bien partie. Je réponds sous deux jours ouvrés.</p>
           </div>
           <p class="enquiry-fallback">Vous préférez l'e-mail ? Écrivez à <a href="/cdn-cgi/l/email-protection#761e131a1a193605130411135b191a1f001f13041d191817185815191b"><span class="__cf_email__" data-cfemail="dcb4b9b0b0b39cafb9aebbb9f1b3b0b5aab5b9aeb7b3b2bdb2f2bfb3b1">[email&#160;protected]</span></a></p>
@@ -1609,8 +1609,8 @@ html[data-theme="dark"] .rw-flag { color: #F2B8B5; }
     var note = document.createElement('p'); note.className = 'rw-note'; note.textContent = S.note;
     row.appendChild(use); row.appendChild(keep);
     card.appendChild(tag); card.appendChild(txt); card.appendChild(flag); card.appendChild(row); card.appendChild(note);
-    var warn = document.createElement('p'); warn.className = 'form-error rw-warn'; warn.hidden = true; warn.textContent = S.warn;
-    var fail = document.createElement('p'); fail.className = 'form-error rw-warn'; fail.hidden = true;
+    var warn = document.createElement('p'); warn.className = 'form-error rw-warn'; warn.setAttribute('role', 'alert'); warn.hidden = true; warn.textContent = S.warn;
+    var fail = document.createElement('p'); fail.className = 'form-error rw-warn'; fail.setAttribute('role', 'alert'); fail.hidden = true;
     wrap.appendChild(btn); wrap.appendChild(card); wrap.appendChild(warn); wrap.appendChild(fail);
     function showFail(msg) { fail.textContent = msg; warn.hidden = true; fail.hidden = false; }
     ta.parentNode.insertBefore(wrap, ta.nextSibling);
