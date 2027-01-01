@@ -629,6 +629,8 @@
             </div>
             <label class="wl-consent"><input type="checkbox" id="wl-consent" /> <span>Email me when something launches. One email a month at most, no spam.</span></label>
             <p class="wl-err" id="wl-err" hidden>Something went wrong. Please try again, or email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="630b060f0f0c2310061104064e0c0f0a150a0611080c0d020d4d000c0e">[email&#160;protected]</a>.</p>
+            <p class="wl-err" id="wl-err-consent" hidden>Please tick the consent box so I can email you.</p>
+            <p class="wl-err" id="wl-err-email" hidden>That email address doesn't look right — please check it.</p>
             <p class="wl-small">No spam. Unsubscribe anytime.</p>
           </form>
           <div class="wl-ok" id="wl-ok" hidden>You're on the list. Watch your inbox for a confirmation email.</div>
@@ -639,13 +641,18 @@
         var form = document.getElementById('wl-form');
         var btn = document.getElementById('wl-btn');
         var errBox = document.getElementById('wl-err');
+        var errConsent = document.getElementById('wl-err-consent');
+        var errEmail = document.getElementById('wl-err-email');
         var okBox = document.getElementById('wl-ok');
         form.addEventListener('submit', function (ev) {
           ev.preventDefault();
           errBox.hidden = true;
+          errConsent.hidden = true;
+          errEmail.hidden = true;
           var email = document.getElementById('wl-email').value.trim();
           var consent = document.getElementById('wl-consent').checked;
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !consent) { errBox.hidden = false; return; }
+          if (!consent) { errConsent.hidden = false; return; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEmail.hidden = false; return; }
           var payload = {};
           payload['Email'] = email;
           payload['Interest'] = document.getElementById('wl-interest').value;

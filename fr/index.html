@@ -629,6 +629,8 @@
             </div>
             <label class="wl-consent"><input type="checkbox" id="wl-consent" /> <span>Me prévenir par e-mail lors d'un lancement. Un e-mail par mois maximum, aucun spam.</span></label>
             <p class="wl-err" id="wl-err" hidden>Un problème est survenu. Réessayez, ou écrivez à <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cea6aba2a2a18ebdabbca9abe3a1a2a7b8a7abbca5a1a0afa0e0ada1a3">[email&#160;protected]</a>.</p>
+            <p class="wl-err" id="wl-err-consent" hidden>Merci de cocher la case de consentement.</p>
+            <p class="wl-err" id="wl-err-email" hidden>Cette adresse e-mail semble incorrecte — merci de la vérifier.</p>
             <p class="wl-small">Aucun spam. Désinscription à tout moment.</p>
           </form>
           <div class="wl-ok" id="wl-ok" hidden>Vous êtes sur la liste. Surveillez votre boîte mail pour l'e-mail de confirmation.</div>
@@ -639,13 +641,18 @@
         var form = document.getElementById('wl-form');
         var btn = document.getElementById('wl-btn');
         var errBox = document.getElementById('wl-err');
+        var errConsent = document.getElementById('wl-err-consent');
+        var errEmail = document.getElementById('wl-err-email');
         var okBox = document.getElementById('wl-ok');
         form.addEventListener('submit', function (ev) {
           ev.preventDefault();
           errBox.hidden = true;
+          errConsent.hidden = true;
+          errEmail.hidden = true;
           var email = document.getElementById('wl-email').value.trim();
           var consent = document.getElementById('wl-consent').checked;
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !consent) { errBox.hidden = false; return; }
+          if (!consent) { errConsent.hidden = false; return; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEmail.hidden = false; return; }
           var payload = {};
           payload['Email'] = email;
           payload['Intérêt'] = document.getElementById('wl-interest').value;
