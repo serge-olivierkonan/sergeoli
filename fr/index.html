@@ -487,6 +487,18 @@
       .asst-inputrow { display: flex; gap: 8px; }
       .asst-inputrow input { flex: 1; font: inherit; font-size: 16px; padding: 10px 13px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--text); min-width: 0; }
       .asst-inputrow button { font: inherit; font-weight: 700; font-size: .9rem; background: var(--accent); color: #fff; border: none; border-radius: 999px; padding: 10px 17px; cursor: pointer; }
+      .asst-inwrap { position: relative; flex: 1; display: flex; min-width: 0; }
+      .asst-inwrap input { flex: 1; padding-right: 42px; }
+      .asst-inputrow button.asst-rwbtn { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); background: transparent; color: var(--accent); border: none; padding: 6px 9px; font-size: 16px; line-height: 1; border-radius: 999px; cursor: pointer; }
+      .asst-inputrow button.asst-rwbtn:disabled { opacity: .3; cursor: default; }
+      .asst-rwcard { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+      .asst-rwtag { font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+      .asst-rwtext { font-size: .92rem; white-space: pre-wrap; margin-bottom: 9px; }
+      .asst-rwrow { display: flex; gap: 8px; flex-wrap: wrap; }
+      .asst-rwrow button { font: inherit; font-size: .85rem; font-weight: 700; border-radius: 999px; padding: 7px 13px; cursor: pointer; }
+      .asst-rwuse { background: var(--accent); color: #fff; border: none; }
+      .asst-rwkeep { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
+      .asst-rwnote { font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
       .asst-note { font-size: .72rem; color: var(--muted-2); margin-top: 8px; line-height: 1.5; }
       .asst-clear { display: block; margin-top: 7px; background: none; border: none; padding: 0; font: inherit; font-size: .72rem; font-weight: 600; color: var(--muted-2); text-decoration: underline; cursor: pointer; }
       .asst-clear:hover { color: var(--accent-strong); }
@@ -967,6 +979,11 @@
       chips: [['Website prices', 'How much does a website cost?'], ['How long?', 'How long does a website take?'], ['Discount?', 'Can I get a discount?'], ['I need a website', 'I need a website for my business'], ['AI assistant add-on price', 'How much does the AI assistant add-on cost?']],
       call: 'Book a free 20-minute call', form: 'Send a business enquiry',
       sending: 'Sending...',
+      rwBtn: 'Improve my message', rwTag: 'Clearer version',
+      rwUse: 'Use this version', rwKeep: 'Keep my text',
+      rwSame: 'Looks good as is.',
+      rwWarn: "This looks like it contains a password. Please don't share passwords here; describe the problem without it.",
+      rwFail: "Couldn't improve just now. Your text is unchanged, and you can send it as is.",
       errChallenge: "The security check didn't pass. Please try again, or use one of these:",
       errRate: 'That is a lot of messages in a short time. Please wait a moment, or use one of these:',
       errPaused: 'The assistant is paused for today. These still reach Serge-Olivier directly:',
@@ -979,6 +996,11 @@
       chips: [['Prix des sites', 'Combien coûte un site web ?'], ['Délais ?', 'Combien de temps pour un site web ?'], ['Remise ?', 'Pouvez-vous faire une remise ?'], ['Je veux un site', 'Je veux un site pour mon entreprise'], ['Prix de l’option assistant IA', 'Combien coûte l’option assistant IA ?']],
       call: 'Réserver un appel gratuit (20 min)', form: 'Envoyer une demande professionnelle',
       sending: 'Envoi...',
+      rwBtn: 'Améliorer mon message', rwTag: 'Version plus claire',
+      rwUse: 'Utiliser cette version', rwKeep: 'Garder mon texte',
+      rwSame: 'Votre texte est déjà clair.',
+      rwWarn: "Ce texte semble contenir un mot de passe. Ne partagez pas de mot de passe ici : décrivez le problème sans l'indiquer.",
+      rwFail: "Amélioration impossible pour le moment. Votre texte est inchangé, vous pouvez l'envoyer tel quel.",
       errChallenge: "La vérification de sécurité n'a pas abouti. Réessayez, ou passez par l'un de ces moyens :",
       errRate: "Beaucoup de messages en peu de temps. Patientez un instant, ou passez par l'un de ces moyens :",
       errPaused: "L'assistant est en pause pour aujourd'hui. Ces moyens joignent Serge-Olivier directement :",
@@ -1002,6 +1024,7 @@
       var b = document.createElement('button'); b.type = 'button';
       b.textContent = c[0]; b.setAttribute('data-q', c[1]); chips.appendChild(b);
     });
+    syncRw();
   }
   function scrollDown() { body.scrollTop = body.scrollHeight; }
   function addMsg(text, who) {
@@ -1083,7 +1106,7 @@
   function send(text) {
     var v = (text || input.value || '').trim(); if (!v || busy) return;
     busy = true; sendBtn.disabled = true; var oldLabel = sendBtn.textContent; sendBtn.textContent = STR[uiLang].sending;
-    addMsg(v, 'user'); input.value = '';
+    addMsg(v, 'user'); input.value = ''; hideRw(); syncRwBtn();
     var det = detect(norm(v));
     if (det && det !== uiLang) setLang(det);
     convo.push({ role: 'user', text: v }); saveConvo();
@@ -1130,6 +1153,106 @@
     addMsg(STR[uiLang].greet, 'bot');
   });
   if (foot) foot.appendChild(clearBtn);
+  // --- "Improve my message" (sparkle) inside the composer ---
+  // Reuses POST /api/rewrite, the form's endpoint (credential guard first,
+  // then Turnstile; caps shared with the chat). It renders its OWN Turnstile
+  // widget so chat sends and rewrites never fight over single-use tokens,
+  // the same pattern as the form. The visitor's text is never replaced
+  // silently: the improved version is previewed with Use / Keep first.
+  var RW_API = 'https://sergeoli.com/api/rewrite';
+  var rwWrap = document.createElement('div'); rwWrap.className = 'asst-inwrap';
+  input.parentNode.insertBefore(rwWrap, input); rwWrap.appendChild(input);
+  var rwBtn = document.createElement('button');
+  rwBtn.type = 'button'; rwBtn.className = 'asst-rwbtn'; rwBtn.textContent = '✦';
+  rwWrap.appendChild(rwBtn);
+  var rwCard = document.createElement('div'); rwCard.className = 'asst-rwcard'; rwCard.hidden = true;
+  var rwTag = document.createElement('div'); rwTag.className = 'asst-rwtag'; rwCard.appendChild(rwTag);
+  var rwText = document.createElement('div'); rwText.className = 'asst-rwtext'; rwCard.appendChild(rwText);
+  var rwRow = document.createElement('div'); rwRow.className = 'asst-rwrow';
+  var rwUse = document.createElement('button'); rwUse.type = 'button'; rwUse.className = 'asst-rwuse';
+  var rwKeep = document.createElement('button'); rwKeep.type = 'button'; rwKeep.className = 'asst-rwkeep';
+  rwRow.appendChild(rwUse); rwRow.appendChild(rwKeep); rwCard.appendChild(rwRow);
+  var rwNote = document.createElement('div'); rwNote.className = 'asst-rwnote'; rwNote.hidden = true;
+  var inputRow = document.querySelector('.asst-inputrow');
+  if (inputRow) { inputRow.parentNode.insertBefore(rwCard, inputRow); inputRow.parentNode.insertBefore(rwNote, inputRow); }
+  var rwTsBox = document.createElement('div'); rwTsBox.id = 'asstRwTs';
+  if (foot) foot.appendChild(rwTsBox);
+  var rwBusy = false, rwPending = null, rwNoteTimer = null;
+  function syncRw() {
+    if (typeof rwBtn === 'undefined' || !rwBtn) return;
+    var S = STR[uiLang];
+    rwBtn.title = S.rwBtn; rwBtn.setAttribute('aria-label', S.rwBtn);
+    rwTag.textContent = S.rwTag; rwUse.textContent = S.rwUse; rwKeep.textContent = S.rwKeep;
+    syncRwBtn();
+  }
+  function syncRwBtn() { if (typeof rwBtn !== 'undefined' && rwBtn) rwBtn.disabled = rwBusy || !input.value.trim(); }
+  function showRwNote(msg, sticky) {
+    rwNote.textContent = msg; rwNote.hidden = false;
+    if (rwNoteTimer) { clearTimeout(rwNoteTimer); rwNoteTimer = null; }
+    if (!sticky) rwNoteTimer = setTimeout(function () { rwNote.hidden = true; }, 6000);
+  }
+  function hideRw() { if (typeof rwCard !== 'undefined' && rwCard) { rwCard.hidden = true; rwPending = null; } }
+  var rwTsId = null, rwTsReady = false, rwStored = null, rwStoredAt = 0, rwWaitR = null, rwWaitJ = null;
+  function rwOnToken(token) {
+    if (rwWaitR) { var f = rwWaitR; rwWaitR = null; rwWaitJ = null; f(token); }
+    else { rwStored = token; rwStoredAt = Date.now(); }
+  }
+  function rwOnFail() {
+    rwStored = null;
+    if (rwWaitJ) { var f = rwWaitJ; rwWaitR = null; rwWaitJ = null; f(new Error('ts')); }
+  }
+  function initRwTs() {
+    if (!window.turnstile) { setTimeout(initRwTs, 300); return; }
+    rwTsId = window.turnstile.render(rwTsBox, {
+      sitekey: SITEKEY, appearance: 'interaction-only',
+      callback: rwOnToken,
+      'error-callback': function () { rwOnFail(); return true; },
+      'expired-callback': function () { rwStored = null; }
+    });
+    rwTsReady = true;
+  }
+  function rwRefreshTs() { if (rwTsReady && !rwWaitR) { try { window.turnstile.reset(rwTsId); } catch (e) {} } }
+  function rwGetToken() {
+    if (rwStored && (Date.now() - rwStoredAt) < 240000) { var t = rwStored; rwStored = null; return Promise.resolve(t); }
+    rwStored = null;
+    return new Promise(function (resolve, reject) {
+      if (!rwTsReady) { reject(new Error('ts')); return; }
+      var done = false;
+      rwWaitR = function (t) { if (!done) { done = true; resolve(t); } };
+      rwWaitJ = function (e) { if (!done) { done = true; reject(e); } };
+      setTimeout(function () { if (!done) { done = true; rwWaitR = null; rwWaitJ = null; reject(new Error('ts')); } }, 30000);
+    });
+  }
+  rwBtn.addEventListener('click', function () {
+    var original = input.value.trim();
+    if (!original || rwBusy) return;
+    var S = STR[uiLang];
+    rwBusy = true; rwBtn.textContent = '…'; hideRw(); rwNote.hidden = true; syncRwBtn();
+    rwGetToken().then(function (token) {
+      return fetch(RW_API, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: token, text: original, lang: uiLang })
+      });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) { return { status: r.status, data: data }; });
+    }).then(function (res) {
+      if (res.data && res.data.blocked === 'credential') { showRwNote(S.rwWarn, true); }
+      else if (res.status === 200 && res.data.rewrite) {
+        if (res.data.rewrite.trim() === original) { showRwNote(S.rwSame, false); }
+        else { rwPending = res.data.rewrite; rwText.textContent = res.data.rewrite; rwCard.hidden = false; }
+      } else { showRwNote(S.rwFail, true); }
+    }).catch(function () { showRwNote(STR[uiLang].rwFail, true); }).finally(function () {
+      rwBusy = false; rwBtn.textContent = '✦'; syncRwBtn(); rwRefreshTs();
+    });
+  });
+  rwUse.addEventListener('click', function () {
+    if (rwPending != null) { input.value = rwPending; }
+    hideRw(); syncRwBtn(); input.focus();
+  });
+  rwKeep.addEventListener('click', function () { hideRw(); input.focus(); });
+  input.addEventListener('input', function () { if (!rwCard.hidden) hideRw(); syncRwBtn(); });
+  syncRw();
+  initRwTs();
   initTs();
   btn.addEventListener('click', function () { toggle(!panel.classList.contains('open')); });
   document.getElementById('asstClose').addEventListener('click', function () { toggle(false); });
